@@ -129,6 +129,19 @@ const services: Service[] = [
   },
 ];
 
+// Below 1024px the services stay fixed on screen and change as the page scrolls.
+// Shorter screens scroll normally. Keep in step with the media query in index.css.
+const PINNED =
+  "(max-width: 1023px) and (min-height: 520px), (min-width: 640px) and (max-width: 1023px) and (min-height: 480px)";
+
+function scrollToServiceStep(id: string) {
+  const track = document.getElementById("service-track")!;
+  const step = (track.offsetHeight - window.innerHeight) / services.length;
+  const index = services.findIndex((service) => service.id === id);
+  const top = window.scrollY + track.getBoundingClientRect().top + (index + 0.5) * step;
+  window.scrollTo({ top, behavior: "smooth" });
+}
+
 function Cta({
   children,
   dark = false,
@@ -301,6 +314,20 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      if (!window.matchMedia(PINNED).matches) return;
+      const track = document.getElementById("service-track")!;
+      const rect = track.getBoundingClientRect();
+      if (rect.top > window.innerHeight || rect.bottom < 0) return;
+      const progress = -rect.top / (track.offsetHeight - window.innerHeight);
+      const index = Math.floor(progress * services.length);
+      setActiveService(services[Math.min(Math.max(index, 0), services.length - 1)].id);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // Below 1024px the tabs are one sideways row, so keep the highlighted tab in view.
   useEffect(() => {
     const tab = document.querySelector(".service-tab.is-active");
@@ -310,6 +337,7 @@ export default function App() {
   }, [activeService]);
 
   const jumpToService = (id: string) => {
+    if (window.matchMedia(PINNED).matches) return scrollToServiceStep(id);
     setActiveService(id);
     document
       .getElementById(`service-${id}`)
@@ -318,7 +346,7 @@ export default function App() {
 
   // Phones show one service panel below the tabs, so scroll to the section there.
   const openPillar = (id: string) => {
-    if (window.matchMedia("(min-width: 1024px)").matches) return jumpToService(id);
+    if (window.matchMedia(`(min-width: 1024px), ${PINNED}`).matches) return jumpToService(id);
     setActiveService(id);
     document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -327,6 +355,7 @@ export default function App() {
   const openFooterService = (event: React.MouseEvent, id: string) => {
     if (window.matchMedia("(min-width: 1024px)").matches) return;
     event.preventDefault();
+    if (window.matchMedia(PINNED).matches) return jumpToService(id);
     setActiveService(id);
     document.getElementById("service-detail")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -339,6 +368,8 @@ export default function App() {
     setServicesOpen(false);
     setMenuOpen(false);
     if (window.matchMedia("(min-width: 1024px)").matches) return jumpToService(id);
+    // The mobile menu is in the sticky header, so wait for it to close first.
+    if (window.matchMedia(PINNED).matches) return void requestAnimationFrame(() => jumpToService(id));
     setActiveService(id);
     // Wait for the mobile menu to close, as it changes the page height.
     requestAnimationFrame(() =>
@@ -549,7 +580,10 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-16 flex flex-col lg:mt-20 lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-14 gap-[48px] gap-x-[48px] gap-y-[48px]">
+            <div id="service-track" className="service-track mt-16 lg:mt-20">
+            <div
+              className={`service-pin flex flex-col lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-14 gap-[48px] gap-x-[48px] gap-y-[48px] ${headerHidden ? "" : "header-shown"}`}
+            >
               <aside className="-mx-5 overflow-x-auto sm:-mx-8 lg:sticky lg:top-28 lg:mx-0 lg:overflow-visible">
                 <div className="service-tabs flex min-w-max border-t border-[#e1e6f2] lg:block lg:min-w-0">
                   {services.map((service) => {
@@ -633,6 +667,7 @@ export default function App() {
                     </div>
                   ))}
               </div>
+            </div>
             </div>
           </div>
         </section>
