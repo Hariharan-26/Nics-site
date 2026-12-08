@@ -30,7 +30,7 @@ const clients: { name: string; logo?: string; size?: [number, number] }[] = [
 
 const styles = `
 .client-track { display: flex; width: max-content; }
-.client-window { overflow-x: auto; scrollbar-width: none; cursor: grab; user-select: none; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.client-window { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; user-select: none; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .client-window::-webkit-scrollbar { display: none; }
 .client-window:active { cursor: grabbing; }
 /* Black and white until the mouse is over a logo (or it is tapped). */
