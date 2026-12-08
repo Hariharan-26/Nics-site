@@ -52,7 +52,7 @@ export function MegaPanel({ services, onSelect }: Props) {
                   onPointerEnter={(event) => event.pointerType === "mouse" && setActive(index)}
                   onFocus={() => setActive(index)}
                   onClick={() => setActive(index)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-3 text-left text-lg ${index === active ? "bg-[#e3f2f4] text-[#031338]" : "text-[#4a5568]"}`}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-3 text-left text-lg ${index === active ? "bg-[#e3f2f4] font-medium text-[#031338]" : "text-[#4a5568]"}`}
                 >
                   {item.name}
                   <span aria-hidden="true">›</span>
@@ -91,9 +91,9 @@ export function MegaPanel({ services, onSelect }: Props) {
                     <a
                       href={`#service-${service.id}`}
                       onClick={(event) => onSelect(event, service.id)}
-                      className="block rounded-lg px-3 py-2.5 hover:bg-[#f6f8fc]"
+                      className="group block rounded-lg px-3 py-2.5 hover:bg-[#e3f2f4] focus-visible:bg-[#e3f2f4]"
                     >
-                      <span className="block text-[15px] font-medium">{title}</span>
+                      <span className="block text-[15px] font-medium underline-offset-4 group-hover:text-[#067282] group-hover:underline group-focus-visible:text-[#067282] group-focus-visible:underline">{title}</span>
                       <span className="mt-0.5 block text-sm leading-snug text-[#5b6478]">{text}</span>
                     </a>
                   </li>
