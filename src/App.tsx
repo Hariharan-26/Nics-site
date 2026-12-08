@@ -549,7 +549,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-16 flex flex-col gap-8 lg:mt-20 lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-14">
+            <div className="mt-16 flex flex-col lg:mt-20 lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-14 gap-[48px] gap-x-[48px] gap-y-[48px]">
               <aside className="-mx-5 overflow-x-auto sm:-mx-8 lg:sticky lg:top-28 lg:mx-0 lg:overflow-visible">
                 <div className="service-tabs flex min-w-max border-t border-[#e1e6f2] lg:block lg:min-w-0">
                   {services.map((service) => {
