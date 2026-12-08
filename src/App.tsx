@@ -129,19 +129,6 @@ const services: Service[] = [
   },
 ];
 
-// Below 1024px the services stay fixed on screen and change as the page scrolls.
-// Shorter screens scroll normally. Keep in step with the media query in index.css.
-const PINNED =
-  "(max-width: 1023px) and (min-height: 520px), (min-width: 640px) and (max-width: 1023px) and (min-height: 480px)";
-
-function scrollToServiceStep(id: string) {
-  const track = document.getElementById("service-track")!;
-  const step = (track.offsetHeight - window.innerHeight) / services.length;
-  const index = services.findIndex((service) => service.id === id);
-  const top = window.scrollY + track.getBoundingClientRect().top + (index + 0.5) * step;
-  window.scrollTo({ top, behavior: "smooth" });
-}
-
 function Cta({
   children,
   dark = false,
@@ -314,15 +301,15 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Below 1024px the tab row stays at the top; highlight the service being read.
   useEffect(() => {
     const onScroll = () => {
-      if (!window.matchMedia(PINNED).matches) return;
-      const track = document.getElementById("service-track")!;
-      const rect = track.getBoundingClientRect();
-      if (rect.top > window.innerHeight || rect.bottom < 0) return;
-      const progress = -rect.top / (track.offsetHeight - window.innerHeight);
-      const index = Math.floor(progress * services.length);
-      setActiveService(services[Math.min(Math.max(index, 0), services.length - 1)].id);
+      if (window.matchMedia("(min-width: 1024px)").matches) return;
+      const line = document.querySelector("#services aside")!.getBoundingClientRect().bottom + 120;
+      const passed = services.filter(
+        (service) => document.getElementById(`service-m-${service.id}`)!.getBoundingClientRect().top <= line,
+      );
+      setActiveService((passed.at(-1) ?? services[0]).id);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -337,27 +324,20 @@ export default function App() {
   }, [activeService]);
 
   const jumpToService = (id: string) => {
-    if (window.matchMedia(PINNED).matches) return scrollToServiceStep(id);
     setActiveService(id);
+    const panel = window.matchMedia("(min-width: 1024px)").matches ? "service-" : "service-m-";
     document
-      .getElementById(`service-${id}`)
+      .getElementById(panel + id)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // Phones show one service panel below the tabs, so scroll to the section there.
-  const openPillar = (id: string) => {
-    if (window.matchMedia(`(min-width: 1024px), ${PINNED}`).matches) return jumpToService(id);
-    setActiveService(id);
-    document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const openPillar = (id: string) => jumpToService(id);
 
-  // The desktop panels are hidden on smaller screens, so show the service in the single panel.
+  // The desktop panels are hidden on smaller screens, so the link needs handling there.
   const openFooterService = (event: React.MouseEvent, id: string) => {
     if (window.matchMedia("(min-width: 1024px)").matches) return;
     event.preventDefault();
-    if (window.matchMedia(PINNED).matches) return jumpToService(id);
-    setActiveService(id);
-    document.getElementById("service-detail")?.scrollIntoView({ behavior: "smooth" });
+    jumpToService(id);
   };
 
   // Services drop-down in the header (desktop) and in the mobile menu.
@@ -367,14 +347,8 @@ export default function App() {
     event.preventDefault();
     setServicesOpen(false);
     setMenuOpen(false);
-    if (window.matchMedia("(min-width: 1024px)").matches) return jumpToService(id);
-    // The mobile menu is in the sticky header, so wait for it to close first.
-    if (window.matchMedia(PINNED).matches) return void requestAnimationFrame(() => jumpToService(id));
-    setActiveService(id);
     // Wait for the mobile menu to close, as it changes the page height.
-    requestAnimationFrame(() =>
-      document.getElementById("service-detail")?.scrollIntoView({ behavior: "smooth" }),
-    );
+    requestAnimationFrame(() => jumpToService(id));
   };
 
   const serviceLinks = services.map((service) => (
@@ -580,11 +554,10 @@ export default function App() {
               </div>
             </div>
 
-            <div id="service-track" className="service-track mt-16 lg:mt-20">
-            <div
-              className={`service-pin flex flex-col lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-14 gap-[48px] gap-x-[48px] gap-y-[48px] ${headerHidden ? "" : "header-shown"}`}
-            >
-              <aside className="-mx-5 overflow-x-auto sm:-mx-8 lg:sticky lg:top-28 lg:mx-0 lg:overflow-visible">
+            <div className="mt-16 flex flex-col gap-[48px] lg:mt-20 lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-14">
+              <aside
+                className={`sticky z-10 -mx-5 overflow-x-auto bg-white transition-[top] duration-300 motion-reduce:transition-none sm:-mx-8 lg:top-28 lg:mx-0 lg:overflow-visible lg:bg-transparent ${headerHidden ? "top-0" : "top-20"}`}
+              >
                 <div className="service-tabs flex min-w-max border-t border-[#e1e6f2] lg:block lg:min-w-0">
                   {services.map((service) => {
                     const active = activeService === service.id;
@@ -643,31 +616,26 @@ export default function App() {
                 ))}
               </div>
 
-              <div
-                id="service-detail"
-                className="scroll-mt-24 rounded-xl bg-[#f6f8fc] p-6 lg:hidden"
-              >
-                {services
-                  .filter((service) => service.id === activeService)
-                  .map((service) => (
-                    <div key={service.id}>
-                      <h3 className="text-2xl leading-tight">{service.title}</h3>
-                      <p className="mt-4 leading-7 text-[#4a5568]">{service.description}</p>
-                      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                        {service.included.map(([name, text]) => (
-                          <div
-                            className="rounded-lg border border-[#e1e6f2] bg-white p-4"
-                            key={name}
-                          >
-                            <p className="font-medium">{name}</p>
-                            <p className="mt-1 text-sm leading-5 text-[#4a5568]">{text}</p>
-                          </div>
-                        ))}
-                      </div>
+              <div className="space-y-6 lg:hidden">
+                {services.map((service) => (
+                  <article
+                    id={`service-m-${service.id}`}
+                    className="scroll-mt-36 rounded-xl bg-[#f6f8fc] p-6"
+                    key={service.id}
+                  >
+                    <h3 className="text-2xl leading-tight">{service.title}</h3>
+                    <p className="mt-4 leading-7 text-[#4a5568]">{service.description}</p>
+                    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                      {service.included.map(([name, text]) => (
+                        <div className="rounded-lg border border-[#e1e6f2] bg-white p-4" key={name}>
+                          <p className="font-medium">{name}</p>
+                          <p className="mt-1 text-sm leading-5 text-[#4a5568]">{text}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </article>
+                ))}
               </div>
-            </div>
             </div>
           </div>
         </section>
