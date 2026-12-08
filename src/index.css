@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Hedvig Letters Sans:Regular";
+  src: url("https://static.figma.com/font/HedvigLettersSans-Regular_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans:Medium";
+  src: url("https://static.figma.com/font/IBMPlexSans_wdth_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans:Regular";
+  src: url("https://static.figma.com/font/IBMPlexSans_wdth_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif:Italic";
+  src: url("https://static.figma.com/font/IBMPlexSerif-Italic_3") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif:Medium Italic";
+  src: url("https://static.figma.com/font/IBMPlexSerif-MediumItalic_3") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Inter:Regular";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "IBM Plex Sans:Regular", Arial, sans-serif;
+    background: #ffffff;
+  }
+
+  em {
+    font-family: "IBM Plex Serif:Italic", Georgia, serif;
+    font-style: italic;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: "IBM Plex Serif:Medium Italic", Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.5px;
+    color: #067282;
+  }
+
+  .nav-link {
+    position: relative;
+    transition: color 200ms ease;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: #5cc8d6;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 250ms ease;
+  }
+
+  .nav-link:hover {
+    color: #9ee7ef;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .cta {
+    display: inline-flex;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 0 20px;
+    font-size: 16px;
+    line-height: 24px;
+    transition:
+      color 220ms ease,
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      transform 220ms ease;
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .cta-light {
+    background: #ffffff;
+    color: #031338;
+  }
+
+  .cta-light:hover {
+    background: #dff8fb;
+  }
+
+  .cta-dark {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0a2258;
+    color: #ffffff;
+  }
+
+  .cta-dark:hover {
+    border-color: rgba(92, 200, 214, 0.65);
+    background: #123274;
+  }
+
+  .service-tab {
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid #e1e6f2;
+    padding: 20px 24px 20px 32px;
+    text-align: left;
+    color: #4a5568;
+    transition:
+      color 250ms ease,
+      background-color 250ms ease,
+      padding-left 250ms ease;
+  }
+
+  .service-tab::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 3px;
+    height: calc(100% - 40px);
+    min-height: 52px;
+    content: "";
+    background: #067282;
+    opacity: 0;
+    transform: translateY(-50%) scaleY(0.25);
+    transition:
+      opacity 250ms ease,
+      transform 300ms ease;
+  }
+
+  .service-tab:hover,
+  .service-tab.is-active {
+    color: #031338;
+    background: #f9fbfd;
+  }
+
+  .service-tab.is-active {
+    padding-left: 36px;
+  }
+
+  .service-tab.is-active::before {
+    opacity: 1;
+    transform: translateY(-50%) scaleY(1);
+  }
+
+  .service-panel {
+    min-height: 78vh;
+    margin-bottom: 48px;
+    border-radius: 12px;
+    background: #f6f8fc;
+    padding: 40px;
+  }
+
+  .footer-heading {
+    font-size: 16px;
+    line-height: 28px;
+    color: #067282;
+  }
+
+  .footer-link {
+    color: #251d1d;
+    transition: color 180ms ease;
+  }
+
+  .footer-link:hover {
+    color: #067282;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1023px) {
+  .service-tab {
+    padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cta,
+  .nav-link::after,
+  .service-tab,
+  .service-tab::before {
+    transition: none;
+  }
+}
+
+/* Moving contour lines behind the hero (ContourBackground.jsx). Fainter under the text. */
+.contours {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: #5cc8d6;
+  opacity: 0.4;
+}
+
+@media (min-width: 1024px) {
+  .contours {
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.35) 25%, #000 70%);
+  }
+}
