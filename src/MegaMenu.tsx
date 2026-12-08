@@ -107,9 +107,11 @@ export function MegaPanel({ services, onSelect }: Props) {
   );
 }
 
-// Phones and tablets: a full-screen menu with two screens (main menu, services).
+// Phones and tablets: a full-screen menu, one level at a time (menu, sections, one section).
 export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: () => void }) {
-  const [showServices, setShowServices] = useState(false);
+  // null: main menu. -1: the three sections. 0 to 2: one section.
+  const [level, setLevel] = useState<number | null>(null);
+  const section = level !== null && level >= 0 ? sections[level] : null;
   // The service whose items are showing.
   const [openId, setOpenId] = useState("");
   const row = "flex min-h-14 w-full items-center justify-between gap-4 border-b border-[#e1e6f2] py-3 text-left text-lg";
@@ -119,23 +121,23 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
       className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] bg-white text-[#031338] lg:hidden"
       aria-label="Mobile navigation"
     >
-      {/* The key starts each screen at the top. */}
-      <div key={String(showServices)} className="h-full overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-8">
-        {showServices && (
+      {/* The key starts each level at the top. */}
+      <div key={String(level)} className="h-full overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-8">
+        {level !== null && (
           <button
             type="button"
             autoFocus
-            onClick={() => setShowServices(false)}
+            onClick={() => setLevel(section ? -1 : null)}
             className="flex min-h-12 items-center gap-2 text-[15px] font-medium text-[#067282]"
           >
             <span aria-hidden="true">‹</span>
-            Back
+            {section ? "Services" : "Back"}
           </button>
         )}
 
-        {!showServices && (
+        {level === null && (
           <>
-            <button type="button" onClick={() => setShowServices(true)} className={row}>
+            <button type="button" onClick={() => setLevel(-1)} className={row}>
               Services
               <span aria-hidden="true">›</span>
             </button>
@@ -150,15 +152,31 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
           </>
         )}
 
-        {showServices &&
-          sections.map((section) => (
-          <div key={section.name} className="mt-4 first-of-type:mt-1">
-            <h2 className="text-xl">{section.name}</h2>
-            <p className="mt-0.5 text-sm text-[#4a5568]">{section.text}</p>
+        {level === -1 && (
+          <>
+            <p className={`mt-2 ${label}`}>Services for</p>
+            <ul className="mt-2">
+              {sections.map((item, index) => (
+                <li key={item.name}>
+                  <button type="button" onClick={() => setLevel(index)} className={row}>
+                    <img src={item.photo} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
+                    <span className="flex-1">{item.name}</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {section && (
+          <>
+            <h2 className="mt-2 text-2xl">{section.name}</h2>
+            <p className="mt-1 text-[15px] text-[#4a5568]">{section.text}</p>
             {section.ids.map((id) => {
               const service = services.find((item) => item.id === id)!;
               return (
-                <div key={id} className="mt-2">
+                <div key={id} className="mt-4">
                   <button
                     type="button"
                     aria-expanded={openId === id}
@@ -182,8 +200,8 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
                 </div>
               );
             })}
-          </div>
-          ))}
+          </>
+        )}
       </div>
     </nav>
   );
