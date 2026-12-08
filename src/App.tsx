@@ -315,7 +315,7 @@ export default function App() {
         onFocus={() => setHeaderHidden(false)}
         className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled || servicesOpen ? "transition-[translate]" : "transition-[translate,background-color]"} ${atTop && !menuOpen && !servicesOpen ? "bg-transparent" : "bg-[#031338]"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
       >
-        <div className="mx-auto flex max-w-[1520px] items-center justify-between px-5 py-[18px] sm:px-8 lg:px-14">
+        <div className="mx-auto flex max-w-[1520px] items-center justify-between safe-x py-[18px]">
           <div className="flex items-center gap-14">
             <a
               href="#top"
@@ -394,7 +394,7 @@ export default function App() {
       </header>
 
       <main>
-        <section className="hero relative isolate -mt-20 overflow-hidden px-5 pb-32 pt-36 text-white sm:px-8 sm:pt-[152px] lg:px-14 lg:pb-[220px]">
+        <section className="hero relative isolate -mt-20 overflow-hidden safe-x pb-32 pt-36 text-white sm:pt-[152px] lg:pb-[220px]">
           <ContourBackground />
           <div className="mx-auto w-full max-w-[1520px]">
             <div className="reveal max-w-[768px]">
@@ -420,7 +420,7 @@ export default function App() {
 
         <Pillars onSelect={openPillar} />
 
-        <section id="about" className="scroll-mt-24 px-5 pb-0 pt-24 sm:px-8 lg:px-14">
+        <section id="about" className="scroll-mt-24 safe-x pb-0 pt-24">
           <div className="mx-auto max-w-[1520px]">
             <div className="reveal">
               <p className="eyebrow">About us</p>
@@ -455,7 +455,7 @@ export default function App() {
 
         <section
           id="services"
-          className="scroll-mt-20 px-5 py-24 sm:px-8 sm:py-28 lg:px-14 lg:py-[120px]"
+          className="scroll-mt-20 safe-x py-24 sm:py-28 lg:py-[120px]"
         >
           <div className="mx-auto max-w-[1520px]">
             <div className="reveal grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-14">
@@ -569,7 +569,7 @@ export default function App() {
             <Cta>Get in touch</Cta>
           </div>
         </div>
-        <div className="px-5 pb-12 pt-16 sm:px-8 lg:px-14">
+        <div className="safe-x pb-12 pt-16">
           <div className="mx-auto max-w-[1520px]">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.7fr_0.8fr] lg:gap-12">
               <div>

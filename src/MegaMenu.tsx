@@ -40,7 +40,7 @@ export function MegaPanel({ services, onSelect }: Props) {
       id="services-menu"
       className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-b border-[#e1e6f2] bg-white font-normal text-[#031338] shadow-2xl"
     >
-      <div className="mx-auto grid max-w-[1520px] grid-cols-[240px_200px_minmax(0,1fr)] px-14 xl:grid-cols-[300px_260px_minmax(0,1fr)]">
+      <div className="mx-auto grid max-w-[1520px] grid-cols-[240px_200px_minmax(0,1fr)] safe-x xl:grid-cols-[300px_260px_minmax(0,1fr)]">
         <div className="border-r border-[#e1e6f2] py-8 pr-6">
           <p className={label}>Services for</p>
           <ul className="mt-4 space-y-1">
@@ -122,7 +122,7 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
       aria-label="Mobile navigation"
     >
       {/* The key starts each level at the top. */}
-      <div key={String(level)} className="h-full overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-8">
+      <div key={String(level)} className="h-full overflow-y-auto overscroll-contain safe-x pb-10 pt-2">
         {level !== null && (
           <button
             type="button"

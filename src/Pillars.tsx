@@ -189,7 +189,7 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
   }, [inView]);
 
   return (
-    <section aria-labelledby="pillars-title" className="px-5 pt-12 sm:px-8 lg:px-14">
+    <section aria-labelledby="pillars-title" className="safe-x pt-12">
       <style>{styles}</style>
       <div className="mx-auto max-w-[1520px]">
         <div className="reveal text-center">

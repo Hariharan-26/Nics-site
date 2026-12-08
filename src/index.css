@@ -318,3 +318,27 @@
   background-blend-mode: normal;
 }
 .hero .contours { opacity: 0.18; }
+
+/* Side gutters. On a phone held sideways they also keep content clear of the notch. */
+.safe-x,
+.contact-banner {
+  --gutter: 1.25rem;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+.contact-banner {
+  --gutter: 2rem;
+}
+@media (min-width: 640px) {
+  .safe-x {
+    --gutter: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .safe-x {
+    --gutter: 3.5rem;
+  }
+  .contact-banner {
+    padding-right: max(3.5rem, env(safe-area-inset-right));
+  }
+}

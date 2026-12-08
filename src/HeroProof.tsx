@@ -48,7 +48,7 @@ export default function HeroProof() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section aria-label="About our work" className="relative z-[5] -mt-20 px-5 sm:px-8 lg:-mt-40 lg:px-14">
+    <section aria-label="About our work" className="relative z-[5] -mt-20 safe-x lg:-mt-40">
       <style>{styles}</style>
       <div className="mx-auto grid max-w-[1520px] gap-6 lg:grid-cols-2">
       <div className="flex min-w-0 flex-col gap-7 rounded-xl border border-[#e1e6f2] bg-white p-6 text-[#031338] lg:p-10">
