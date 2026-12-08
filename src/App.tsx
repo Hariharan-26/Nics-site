@@ -518,7 +518,7 @@ export default function App() {
                 ["2013", "Established"],
               ].map(([value, label], index) => (
                 <div
-                  className="reveal border-b border-[#e1e6f2] py-7 sm:py-8"
+                  className="reveal border-b border-[#e1e6f2] py-7 text-center sm:py-8"
                   style={{ transitionDelay: `${index * 80}ms` }}
                   key={label}
                 >
