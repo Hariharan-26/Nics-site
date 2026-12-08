@@ -105,13 +105,14 @@
 
   .cta {
     display: inline-flex;
-    height: 44px;
+    height: 38px;
     align-items: center;
     justify-content: center;
     gap: 8px;
     border-radius: 999px;
     padding: 0 20px;
     font-size: 16px;
+    font-weight: 500;
     line-height: 24px;
     transition:
       color 220ms ease,
@@ -194,7 +195,6 @@
   }
 
   .service-panel {
-    min-height: 78vh;
     margin-bottom: 48px;
     border-radius: 12px;
     background: #f6f8fc;
@@ -203,6 +203,7 @@
 
   .footer-heading {
     font-size: 16px;
+    font-weight: 500;
     line-height: 28px;
     color: #067282;
   }

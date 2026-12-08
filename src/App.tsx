@@ -116,8 +116,8 @@ const services: Service[] = [
       "Technology-assisted review and disciplined records keep issues visible, evidence organised and your team ready for external scrutiny.",
     capabilities: [
       ["Internal review", "Continuous, not last-minute"],
-      ["Control testing", "Focused and documented"],
       ["Evidence readiness", "Reviewer-clean records"],
+      ["Control testing", "Focused and documented"],
       ["Action tracking", "Issues through closure"],
     ],
     included: [
@@ -198,7 +198,9 @@ function Dashboard() {
               key={label}
             >
               <p className="text-xs text-[#4a5568] sm:text-sm">{label}</p>
-              <p className="mt-1 whitespace-nowrap text-base text-[#052679] min-[400px]:text-xl sm:text-2xl md:text-3xl">{value}</p>
+              <p className="mt-1 whitespace-nowrap text-base text-[#052679] min-[400px]:text-xl sm:text-2xl md:text-3xl">
+                {value}
+              </p>
             </div>
           ))}
         </div>
@@ -351,8 +353,11 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-white text-[#031338]">
-      <header style={{ boxShadow: "none", backdropFilter: "none", filter: "none", backgroundColor: "rgb(3, 19, 56)" }} onFocus={() => setHeaderHidden(false)} className={`sticky top-0 z-50 transition-transform duration-300 motion-reduce:transition-none ${headerHidden && !menuOpen ? "-translate-y-full" : ""} text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md`}>
-        <div className="mx-auto flex h-20 max-w-[1520px] items-center justify-between px-5 sm:px-8 lg:px-14">
+      <header
+        onFocus={() => setHeaderHidden(false)}
+        className={`sticky top-0 z-50 bg-[#031338] text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] transition-transform duration-300 motion-reduce:transition-none ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
+      >
+        <div className="mx-auto flex max-w-[1520px] items-center justify-between px-5 py-[18px] sm:px-8 lg:px-14">
           <div className="flex items-center gap-14">
             <a
               href="#top"
@@ -463,11 +468,11 @@ export default function App() {
           <ContourBackground />
           <div className="mx-auto max-w-[1520px]">
             <div className="reveal max-w-[768px]">
-              <h1 className="text-[42px] leading-[1.04] tracking-[-0.02em] sm:text-[56px] sm:leading-[58px]">
-                One accountable team for your{" "}
-                <em className="font-serif text-[#5cc8d6]">books, reports &amp; people</em>
+              <h1 className="text-[42px] leading-[1.04] tracking-[-0.02em] sm:text-[52px] sm:leading-[54px]">
+                <span className="block">One accountable team for your</span>{" "}
+                <em className="block text-[#5cc8d6]">books, reports &amp; people</em>
               </h1>
-              <p className="mt-6 max-w-[672px] text-lg leading-[1.4] text-[#c3cde8] sm:text-[22px]">
+              <p className="mt-6 max-w-[572px] text-lg leading-[1.4] text-[#c3cde8] sm:text-[20px]">
                 Since 2013, we have kept numbers accurate, reports timely and people systems
                 compliant.
               </p>
@@ -488,11 +493,11 @@ export default function App() {
           <div className="mx-auto max-w-[1520px]">
             <div className="reveal">
               <p className="eyebrow">About us</p>
-              <h2 className="mt-[18px] max-w-[820px] text-[34px] leading-[1.15] tracking-[-0.01em] sm:text-[40px] sm:leading-[46px]">
-                A multi-disciplinary company with{" "}
-                <em className="font-serif text-[#067282]">one point of accountability</em>
+              <h2 className="mt-[18px] max-w-[742px] text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[52px]">
+                <span>A multi-disciplinary company with</span>{" "}
+                <em className="text-[#067282]">one point of accountability</em>
               </h2>
-              <p className="mt-6 max-w-[672px] text-lg leading-[1.4] text-[#4a5568] sm:text-[22px]">
+              <p className="mt-6 max-w-[610px] text-lg leading-[1.4] text-[#4a5568] sm:text-[20px] sm:tracking-[-0.36px]">
                 Business advisory, human resource and tech-enabled accounting &amp; outsourcing,
                 with strong regulatory grounding and a practical, business-first approach.
               </p>
@@ -522,20 +527,21 @@ export default function App() {
           className="scroll-mt-20 px-5 py-24 sm:px-8 sm:py-28 lg:px-14 lg:py-[120px]"
         >
           <div className="mx-auto max-w-[1520px]">
-            <div className="reveal grid gap-6 lg:grid-cols-[1fr_770px]">
-              <p className="eyebrow">What we do</p>
-              <div>
-                <h2 className="text-[34px] leading-[1.15] tracking-[-0.01em] sm:text-[40px] sm:leading-[46px]">
-                  Five services, <em className="font-serif text-[#067282]">one accountable team</em>
+            <div className="reveal grid gap-6 lg:grid-cols-[512px_minmax(0,896px)] lg:justify-between">
+              <p className="eyebrow lg:w-[512px] lg:justify-self-start">What we do</p>
+              <div className="lg:w-full lg:max-w-[896px] lg:justify-self-end">
+                <h2 className="text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
+                  <span>Five services</span>,{" "}
+                  <em className="text-[#067282]">one accountable team</em>
                 </h2>
-                <p className="mt-[18px] max-w-[672px] text-lg leading-[1.4] text-[#4a5568] sm:text-[22px] sm:leading-[30px]">
+                <p className="mt-[18px] max-w-[630px] text-lg leading-[1.4] text-[#4a5568] sm:text-[20px] sm:leading-[30px]">
                   Bookkeeping, reporting, people, automation and audit, managed together so nothing
                   falls between vendors.
                 </p>
               </div>
             </div>
 
-            <div className="mt-16 grid items-start gap-8 lg:mt-20 lg:grid-cols-[minmax(280px,1fr)_minmax(0,2fr)] lg:gap-14">
+            <div className="mt-16 grid items-start gap-8 lg:mt-20 lg:grid-cols-[minmax(280px,512px)_minmax(0,896px)] lg:justify-between lg:gap-14">
               <aside className="lg:sticky lg:top-28">
                 <div className="border-t border-[#e1e6f2]">
                   {services.map((service) => {
@@ -569,7 +575,7 @@ export default function App() {
                     <h3 className="max-w-[620px] text-[30px] leading-9 tracking-[-0.5px]">
                       {service.title}
                     </h3>
-                    <p className="mt-4 max-w-[690px] text-[21px] leading-[1.42] text-[#4a5568]">
+                    <p className="mt-4 max-w-[690px] text-[20px] leading-[30.8px] tracking-[-0.36px] text-[#4a5568]">
                       {service.description}
                     </p>
                     <div className="mt-8 grid grid-cols-2 gap-x-6">
@@ -593,7 +599,10 @@ export default function App() {
                 ))}
               </div>
 
-              <div id="service-detail" className="scroll-mt-24 rounded-xl bg-[#f6f8fc] p-6 lg:hidden">
+              <div
+                id="service-detail"
+                className="scroll-mt-24 rounded-xl bg-[#f6f8fc] p-6 lg:hidden"
+              >
                 {services
                   .filter((service) => service.id === activeService)
                   .map((service) => (
@@ -622,9 +631,9 @@ export default function App() {
       <footer id="contact" className="scroll-mt-20">
         <div className="bg-[#031338] px-5 py-20 text-white sm:px-8 lg:px-14 lg:py-24">
           <div className="reveal mx-auto flex max-w-[1520px] flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
-            <h2 className="max-w-[700px] text-[34px] leading-[1.15] sm:text-[40px] sm:leading-[46px]">
-              We manage the numbers so your leadership can{" "}
-              <em className="font-serif text-[#5cc8d6]">run the business.</em>
+            <h2 className="max-w-[700px] text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
+              <span>We manage the numbers so your leadership can</span>{" "}
+              <em className="text-[#5cc8d6]">run the business.</em>
             </h2>
             <Cta>Get in touch</Cta>
           </div>

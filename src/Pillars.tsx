@@ -95,7 +95,15 @@ const icons = {
   next: "M9 5l7 7-7 7",
 };
 
-function Control({ icon, label, onClick }: { icon: keyof typeof icons; label: string; onClick: () => void }) {
+function Control({
+  icon,
+  label,
+  onClick,
+}: {
+  icon: keyof typeof icons;
+  label: string;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
@@ -103,7 +111,15 @@ function Control({ icon, label, onClick }: { icon: keyof typeof icons; label: st
       onClick={onClick}
       className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-md bg-[#f1f3f8] text-[#031338] hover:bg-[#e3f2f4]"
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
         <path d={icons[icon]} />
       </svg>
     </button>
@@ -113,7 +129,9 @@ function Control({ icon, label, onClick }: { icon: keyof typeof icons; label: st
 export default function Pillars({ onSelect }: { onSelect: (service: string) => void }) {
   // Counts up and down without limit; the card shown is position modulo three.
   const [position, setPosition] = useState(START);
-  const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const [held, setHeld] = useState(false); // mouse on the centre card, or keyboard focus on the cards
   const [inView, setInView] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -130,9 +148,12 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
 
   useEffect(() => {
     const element = stage.current!;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.5), {
-      threshold: [0, 0.5],
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.intersectionRatio >= 0.5),
+      {
+        threshold: [0, 0.5],
+      },
+    );
     observer.observe(element);
 
     // Sideways trackpad scroll, or Shift + mouse wheel. Normal wheel still scrolls the page.
@@ -174,18 +195,23 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
         <div className="reveal text-center">
           <h2
             id="pillars-title"
-            className="text-[34px] leading-[1.15] tracking-[-0.01em] sm:text-[40px] sm:leading-[46px]"
+            className="text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]"
           >
-            Built on <em className="font-serif text-[#067282]">three pillars</em>
+            Built on <em className="text-[#067282]">three pillars</em>
           </h2>
-          <p className="mt-4 text-lg leading-[1.4] text-[#4a5568] sm:text-[22px]">
+          <p className="mt-4 text-lg leading-[1.4] text-[#4a5568] sm:text-[20px] sm:tracking-[-0.36px]">
             Advisory, people and technology, delivered by one accountable team.{" "}
             <br className="hidden sm:block" />
             Together they keep your books accurate, your people compliant and your reports on time.
           </p>
         </div>
 
-        <div className="mx-auto mt-10 max-w-[1232px]" role="group" aria-roledescription="carousel" aria-label="Our pillars">
+        <div
+          className="mx-auto mt-10 max-w-[1232px]"
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Our pillars"
+        >
           <div
             ref={stage}
             tabIndex={0}
@@ -232,7 +258,9 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
                 >
                   <button
                     type="button"
-                    aria-label={active ? `${pillar.name}: ${pillar.text} Learn more` : `Show ${pillar.name}`}
+                    aria-label={
+                      active ? `${pillar.name}: ${pillar.text} Learn more` : `Show ${pillar.name}`
+                    }
                     onClick={() => {
                       if (dragged.current) return void (dragged.current = false);
                       if (active) return onSelect(pillar.service);
@@ -241,12 +269,19 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
                     }}
                     className="relative block h-full w-full cursor-pointer overflow-hidden rounded-xl text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#067282]"
                   >
-                    <img src={pillar.image} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+                    <img
+                      src={pillar.image}
+                      alt=""
+                      draggable={false}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
                     <span className="pillar-tag absolute left-4 top-4 rounded-lg border border-white/60 bg-[#031338]/75 px-4 py-2 text-xs font-medium uppercase tracking-wide text-white">
                       {pillar.name}
                     </span>
                     <span className="pillar-panel text-[#031338]">
-                      <span className="pillar-name mb-4 text-[26px] leading-[1.2]">{pillar.name}</span>
+                      <span className="pillar-name mb-4 text-[26px] leading-[1.2]">
+                        {pillar.name}
+                      </span>
                       <span className="block text-lg leading-[1.4]">{pillar.text}</span>
                       <span className="pillar-more mt-auto h-11 items-center self-end rounded-full bg-[#067282] px-5 text-sm font-medium uppercase tracking-wide text-white">
                         Learn more
