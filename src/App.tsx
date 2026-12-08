@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ContourBackground from "./ContourBackground.jsx";
 import Pillars from "./Pillars";
 import HeroProof from "./HeroProof";
+import { MegaList, MegaPanel } from "./MegaMenu";
 
 type Service = {
   id: string;
@@ -299,24 +300,11 @@ export default function App() {
     requestAnimationFrame(() => jumpToService(id));
   };
 
-  const serviceLinks = services.map((service) => (
-    <li key={service.id}>
-      <a
-        href={`#service-${service.id}`}
-        onClick={(event) => openService(event, service.id)}
-        className="block rounded-lg px-4 py-3 hover:bg-white/10"
-      >
-        <span className="block font-medium">{service.name}</span>
-        <span className="mt-0.5 block text-sm font-normal text-[#c3cde8]">{service.summary}</span>
-      </a>
-    </li>
-  ));
-
   return (
     <div id="top" className="min-h-screen bg-white text-[#031338]">
       <header
         onFocus={() => setHeaderHidden(false)}
-        className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled ? "transition-[translate]" : "transition-[translate,background-color]"} ${atTop && !menuOpen ? "bg-transparent" : "bg-[#031338]"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
+        className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled || servicesOpen ? "transition-[translate]" : "transition-[translate,background-color]"} ${atTop && !menuOpen && !servicesOpen ? "bg-transparent" : "bg-[#031338]"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
       >
         <div className="mx-auto flex max-w-[1520px] items-center justify-between px-5 py-[18px] sm:px-8 lg:px-14">
           <div className="flex items-center gap-14">
@@ -336,7 +324,7 @@ export default function App() {
               aria-label="Primary navigation"
             >
               <div
-                className="relative"
+                className="-my-[29px] py-[29px]"
                 onPointerEnter={(event) => event.pointerType === "mouse" && setServicesOpen(true)}
                 onPointerLeave={(event) => event.pointerType === "mouse" && setServicesOpen(false)}
                 onBlur={(event) => {
@@ -363,11 +351,7 @@ export default function App() {
                   <Chevron open={servicesOpen} />
                 </button>
                 {servicesOpen && !headerHidden && (
-                  <div id="services-menu" className="absolute -left-4 top-full w-[340px] pt-7">
-                    <ul className="rounded-xl border border-white/10 bg-[#031338] p-2 shadow-2xl">
-                      {serviceLinks}
-                    </ul>
-                  </div>
+                  <MegaPanel services={services} onSelect={openService} />
                 )}
               </div>
               <a className="nav-link" href="#about">
@@ -420,7 +404,7 @@ export default function App() {
                 Services
                 <Chevron open={servicesOpen} />
               </button>
-              {servicesOpen && <ul className="-mx-4">{serviceLinks}</ul>}
+              {servicesOpen && <MegaList services={services} onSelect={openService} />}
               <a href="#about" onClick={() => setMenuOpen(false)}>
                 Why NICS
               </a>
