@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ContourBackground from "./ContourBackground.jsx";
 import Pillars from "./Pillars";
+import HeroProof from "./HeroProof";
 
 type Service = {
   id: string;
@@ -174,79 +175,6 @@ function Logo({ dark = false }: { dark?: boolean }) {
   );
 }
 
-function Dashboard() {
-  const bars = [58, 72, 68, 83, 77, 91, 86, 100, 95, 108, 104, 120];
-
-  return (
-    <div className="reveal relative mx-auto mt-14 max-w-[1232px] overflow-hidden rounded-xl px-4 pb-5 pt-10 sm:px-10 sm:pt-14 lg:px-20">
-      <img src="/assets/1ceca.png" alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="relative mx-auto max-w-[1024px] rounded-lg bg-white p-5 shadow-2xl sm:p-8">
-        <div className="flex items-center justify-between gap-4">
-          <p className="font-medium text-[#031338]">Management report · All outlets</p>
-          <span className="rounded-full bg-[#e3f2f4] px-3 py-1 text-xs text-[#067282]">
-            Sample data
-          </span>
-        </div>
-        <div className="mt-6 grid grid-cols-3 border-y border-[#e1e6f2] py-4">
-          {[
-            ["Revenue", "₹54.2 L"],
-            ["Expenses", "₹38.4 L"],
-            ["Net", "₹15.8 L"],
-          ].map(([label, value], index) => (
-            <div
-              className={`px-1.5 sm:px-6${index < 2 ? "border-r border-[#e1e6f2]" : ""}`}
-              key={label}
-            >
-              <p className="text-xs text-[#4a5568] sm:text-sm">{label}</p>
-              <p className="mt-1 whitespace-nowrap text-base text-[#052679] min-[400px]:text-xl sm:text-2xl md:text-3xl">
-                {value}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 grid gap-5 sm:grid-cols-[0.9fr_1.25fr] sm:gap-8">
-          <div>
-            <p className="text-xs text-[#4a5568] sm:text-sm">Monthly revenue trend</p>
-            <div className="mt-3 flex h-28 items-end gap-1 sm:h-40 sm:gap-1.5">
-              {bars.map((height, index) => (
-                <span
-                  className="flex-1 rounded-t-sm bg-[#284a9d]"
-                  style={{ height: `${height / 1.25}px` }}
-                  key={index}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="overflow-hidden">
-            <div className="grid grid-cols-4 border-b border-[#e1e6f2] pb-2 text-[9px] text-[#4a5568] sm:text-xs">
-              <span>Location</span>
-              <span className="text-right">Revenue</span>
-              <span className="text-right">Expenses</span>
-              <span className="text-right">Status</span>
-            </div>
-            {[
-              ["Outlet A", "20.8", "11.1", "Reconciled"],
-              ["Outlet B", "14.8", "9.6", "Reconciled"],
-              ["Outlet C", "11.2", "6.9", "In review"],
-              ["Outlet D", "9.7", "6.8", "Reconciled"],
-            ].map((row) => (
-              <div
-                className="grid grid-cols-4 border-b border-[#e1e6f2] py-2 text-[9px] text-[#031338] sm:py-3 sm:text-xs"
-                key={row[0]}
-              >
-                <span>{row[0]}</span>
-                <span className="text-right">{row[1]}</span>
-                <span className="text-right">{row[2]}</span>
-                <span className="text-right text-[#067282]">{row[3]}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeService, setActiveService] = useState(services[0].id);
@@ -287,16 +215,20 @@ export default function App() {
 
   // Hide the header while scrolling down, bring it back on any scroll up.
   const [headerHidden, setHeaderHidden] = useState(false);
+  // At the very top the header is see-through, so the hero image runs behind it.
+  const [atTop, setAtTop] = useState(true);
 
   useEffect(() => {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = Math.max(window.scrollY, 0);
+      setAtTop(y < 10);
       if (y < 80) setHeaderHidden(false);
       else if (Math.abs(y - lastY) < 8) return; // ignore tiny jitters
       else setHeaderHidden(y > lastY);
       lastY = y;
     };
+    setAtTop(window.scrollY < 10);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -368,7 +300,7 @@ export default function App() {
     <div id="top" className="min-h-screen bg-white text-[#031338]">
       <header
         onFocus={() => setHeaderHidden(false)}
-        className={`sticky top-0 z-50 bg-[#031338] text-white shadow-[0_1px_0_rgba(255,255,255,0.08)] transition-transform duration-300 motion-reduce:transition-none ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
+        className={`sticky top-0 z-50 text-white transition-[translate,background-color,box-shadow] duration-300 motion-reduce:transition-none ${atTop && !menuOpen ? "bg-transparent" : "bg-[#031338] shadow-[0_1px_0_rgba(255,255,255,0.08)]"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
       >
         <div className="mx-auto flex max-w-[1520px] items-center justify-between px-5 py-[18px] sm:px-8 lg:px-14">
           <div className="flex items-center gap-14">
@@ -477,9 +409,9 @@ export default function App() {
       </header>
 
       <main>
-        <section className="relative isolate overflow-hidden bg-[#031338] px-5 pb-6 pt-16 text-white sm:px-8 sm:pt-[72px] lg:px-14">
+        <section className="hero relative isolate -mt-20 overflow-hidden px-5 pb-32 pt-36 text-white sm:px-8 sm:pt-[152px] lg:px-14 lg:pb-[220px]">
           <ContourBackground />
-          <div className="mx-auto max-w-[1520px]">
+          <div className="mx-auto w-full max-w-[1520px]">
             <div className="reveal max-w-[768px]">
               <h1 className="text-[42px] leading-[1.04] tracking-[-0.02em] sm:text-[52px] sm:leading-[54px]">
                 <span className="block">One accountable team for your</span>{" "}
@@ -496,9 +428,10 @@ export default function App() {
                 </Cta>
               </div>
             </div>
-            <Dashboard />
           </div>
         </section>
+
+        <HeroProof />
 
         <Pillars onSelect={openPillar} />
 

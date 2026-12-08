@@ -308,3 +308,13 @@
     mask-image: linear-gradient(to right, rgb(0 0 0 / 0.35) 25%, #000 70%);
   }
 }
+
+/* Full-width hero image, darkened on the left and bottom so the text stays readable. */
+.hero {
+  background:
+    linear-gradient(90deg, #031338 25%, rgb(3 19 56 / 55%) 65%, rgb(3 19 56 / 20%)),
+    linear-gradient(0deg, rgb(3 19 56 / 92%), transparent 45%),
+    #031338 url("/assets/1ceca.png") center / cover;
+  background-blend-mode: normal;
+}
+.hero .contours { opacity: 0.18; }
