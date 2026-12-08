@@ -272,6 +272,22 @@ export default function App() {
     jumpToService(id);
   };
 
+  // The header background changes at once with the mobile menu, and fades only on scroll.
+  const [menuToggled, setMenuToggled] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onScroll = () => setMenuToggled(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   // Services drop-down in the header (desktop) and in the mobile menu.
   const [servicesOpen, setServicesOpen] = useState(false);
 
@@ -300,7 +316,7 @@ export default function App() {
     <div id="top" className="min-h-screen bg-white text-[#031338]">
       <header
         onFocus={() => setHeaderHidden(false)}
-        className={`sticky top-0 z-50 text-white transition-[translate,background-color,box-shadow] duration-300 motion-reduce:transition-none ${atTop && !menuOpen ? "bg-transparent" : "bg-[#031338] shadow-[0_1px_0_rgba(255,255,255,0.08)]"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
+        className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled ? "transition-[translate]" : "transition-[translate,background-color]"} ${atTop && !menuOpen ? "bg-transparent" : "bg-[#031338]"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
       >
         <div className="mx-auto flex max-w-[1520px] items-center justify-between px-5 py-[18px] sm:px-8 lg:px-14">
           <div className="flex items-center gap-14">
@@ -372,15 +388,26 @@ export default function App() {
             type="button"
             aria-expanded={menuOpen}
             aria-label="Toggle navigation"
-            onClick={() => setMenuOpen((value) => !value)}
+            onClick={() => {
+              setMenuToggled(true);
+              setMenuOpen((value) => !value);
+            }}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 lg:hidden"
           >
             <span className="text-xl">{menuOpen ? "×" : "≡"}</span>
           </button>
         </div>
+        {/* The menu lies over the page; tapping the dimmed area closes it. */}
+        {menuOpen && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-full h-screen bg-black/50 lg:hidden"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
         {menuOpen && (
           <nav
-            className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 px-5 py-5 sm:px-8 lg:hidden"
+            className="absolute inset-x-0 top-full z-10 max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-[#031338] px-5 py-5 shadow-2xl sm:px-8 lg:hidden"
             aria-label="Mobile navigation"
           >
             <div className="flex flex-col gap-4">
