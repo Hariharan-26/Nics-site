@@ -241,27 +241,27 @@
   }
 
   .service-tab {
-    width: 353px;
-    flex: 0 0 353px;
-    padding-right: 16px;
+    width: auto;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 20px 32px;
+    font-family: "IBM Plex Sans:Regular", Arial, sans-serif;
+    font-size: 16px;
+    font-variation-settings: "wdth" 100;
   }
 
   .service-tab::before {
-    top: auto;
-    bottom: -1px;
-    left: 50%;
-    width: 80px;
-    height: 3px;
-    min-height: 0;
-    transform: translateX(-50%) scaleX(0.25);
+    display: none;
+  }
+
+  .service-tab:hover {
+    background: rgb(185 203 246 / 20%);
   }
 
   .service-tab.is-active {
-    padding-left: 32px;
-  }
-
-  .service-tab.is-active::before {
-    transform: translateX(-50%) scaleX(1);
+    padding-left: 36px;
+    background: #ffffff;
   }
 }
 

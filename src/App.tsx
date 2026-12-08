@@ -554,8 +554,10 @@ export default function App() {
                         className={`service-tab ${active ? "is-active" : ""}`}
                         aria-current={active ? "true" : undefined}
                       >
-                        <span className="font-medium leading-[1.4]">{service.name}</span>
-                        <span className="mt-1.5 text-sm font-normal text-[#4a5568]">
+                        <span className="whitespace-nowrap font-normal leading-[22.4px] lg:font-medium lg:leading-[1.4]">
+                          {service.name}
+                        </span>
+                        <span className="mt-1.5 hidden text-sm font-normal text-[#4a5568] lg:block">
                           {service.summary}
                         </span>
                       </button>
