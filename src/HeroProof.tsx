@@ -3,6 +3,8 @@ import { useState } from "react";
 // Two containers overlapping the bottom of the hero: approach, sectors and clients, beside a photo.
 // The photo is a stock image until there is a team photo.
 const PHOTO = "/pillars/hr.jpg";
+// Sectors we serve is hidden for now. Uncomment this list and its block below to show it.
+/*
 const sectors = [
   "Banking & Financial Services",
   "Manufacturing",
@@ -11,6 +13,7 @@ const sectors = [
   "Healthcare",
   "IT / ITES",
 ];
+*/
 
 // Logos are in public/clients/. A client without a file shows as its name.
 // Width and height are smaller than the files, so they are never scaled up.
@@ -56,6 +59,7 @@ export default function HeroProof() {
           back-office finance and human resources.
         </p>
       </div>
+      {/*
       <div>
         <h2 className="text-sm font-medium text-[#067282]">Sectors we serve</h2>
         <ul className="mt-3 flex flex-wrap gap-2.5">
@@ -66,6 +70,7 @@ export default function HeroProof() {
           ))}
         </ul>
       </div>
+      */}
       <div className="mt-auto">
         <h2 className="text-sm font-medium text-[#067282]">Representative clients</h2>
         <div className="mt-4 flex min-w-0 items-center gap-3">
