@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Two containers overlapping the bottom of the hero: approach, sectors and clients, beside a photo.
 // The photo is a stock image until there is a team photo.
@@ -29,15 +29,15 @@ const clients: { name: string; logo?: string; size?: [number, number] }[] = [
 ];
 
 const styles = `
-.client-track { display: flex; width: max-content; animation: client-scroll 40s linear infinite; }
-.client-window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.client-window:hover .client-track, .client-track[data-paused] { animation-play-state: paused; }
+.client-track { display: flex; width: max-content; }
+.client-window { overflow-x: auto; scrollbar-width: none; cursor: grab; user-select: none; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.client-window::-webkit-scrollbar { display: none; }
+.client-window:active { cursor: grabbing; }
 /* Black and white until the mouse is over a logo (or it is tapped). */
 .client-track img { filter: grayscale(1); opacity: 0.7; transition: filter 250ms, opacity 250ms; }
 .client-track li:hover img { filter: none; opacity: 1; }
-@keyframes client-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .client-track { animation: none; width: auto; }
+  .client-track { width: auto; }
   .client-track ul { flex-wrap: wrap; row-gap: 12px; }
   .client-track ul + ul, .client-pause { display: none; }
   .client-window { mask-image: none; }
@@ -46,6 +46,41 @@ const styles = `
 
 export default function HeroProof() {
   const [paused, setPaused] = useState(false);
+  const strip = useRef<HTMLDivElement>(null);
+  // What is holding the auto scroll: a mouse or keyboard on the strip, a finger, or a recent swipe.
+  const hold = useRef({ mouse: false, touch: false, focus: false, until: 0 });
+
+  // The strip scrolls natively, so it can also be moved by hand. It loops over two identical lists.
+  useEffect(() => {
+    const el = strip.current!;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let position = el.scrollLeft;
+    let last = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const loop = el.querySelector("ul")!.offsetWidth;
+      const { mouse, touch, focus, until } = hold.current;
+      if (!still.matches) {
+        if (paused || mouse || touch || focus || now < until) {
+          position = el.scrollLeft;
+          // Jump to the matching spot in the other list, so scrolling by hand never ends.
+          if (!touch && position < 1) el.scrollLeft = position += loop;
+          else if (!touch && position >= loop + 1) el.scrollLeft = position -= loop;
+        } else {
+          position = (position + (loop / 40) * seconds) % loop;
+          el.scrollLeft = position;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [paused]);
+
+  // Give a swipe or trackpad scroll time to settle before moving again.
+  const wait = () => (hold.current.until = performance.now() + 1500);
 
   return (
     <section aria-label="About our work" className="relative z-[5] -mt-20 safe-x lg:-mt-40">
@@ -74,15 +109,40 @@ export default function HeroProof() {
       <div className="mt-auto">
         <h2 className="text-sm font-medium text-[#067282]">Representative clients</h2>
         <div className="mt-4 flex min-w-0 items-center gap-3">
-          <div className="client-window min-w-0 flex-1">
-            <div className="client-track" data-paused={paused || undefined}>
+          <div
+            ref={strip}
+            className="client-window min-w-0 flex-1"
+            tabIndex={0}
+            role="group"
+            aria-label="Client logos, scrollable"
+            onPointerEnter={(event) => event.pointerType === "mouse" && (hold.current.mouse = true)}
+            onPointerLeave={(event) => event.pointerType === "mouse" && (hold.current.mouse = false)}
+            onPointerDown={(event) => event.pointerType === "mouse" && event.currentTarget.setPointerCapture(event.pointerId)}
+            onPointerMove={(event) => {
+              // Touch screens swipe by themselves; a mouse needs dragging.
+              if (event.pointerType === "mouse" && event.buttons === 1) event.currentTarget.scrollLeft -= event.movementX;
+            }}
+            onTouchStart={() => (hold.current.touch = true)}
+            onTouchEnd={() => {
+              hold.current.touch = false;
+              wait();
+            }}
+            onTouchCancel={() => {
+              hold.current.touch = false;
+              wait();
+            }}
+            onWheel={wait}
+            onFocus={(event) => (hold.current.focus = event.currentTarget.matches(":focus-visible"))}
+            onBlur={() => (hold.current.focus = false)}
+          >
+            <div className="client-track">
               {/* Two identical lists make the loop seamless. */}
               {[false, true].map((copy) => (
                 <ul className="flex shrink-0 items-center" aria-hidden={copy || undefined} key={String(copy)}>
                   {clients.map((client) => (
                     <li className="flex h-14 items-center whitespace-nowrap pr-14 text-lg text-[#4a5568]" key={client.name}>
                       {client.logo ? (
-                        <img src={client.logo} alt={client.name} width={client.size![0]} height={client.size![1]} />
+                        <img draggable={false} src={client.logo} alt={client.name} width={client.size![0]} height={client.size![1]} />
                       ) : (
                         client.name
                       )}
