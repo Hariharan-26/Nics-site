@@ -147,6 +147,13 @@
     background: #123274;
   }
 
+  .contact-heading,
+  .contact-banner .cta {
+    font-family: "IBM Plex Sans:Regular", Arial, sans-serif;
+    font-weight: 400;
+    font-variation-settings: "wdth" 100;
+  }
+
   .service-tab {
     position: relative;
     display: flex;

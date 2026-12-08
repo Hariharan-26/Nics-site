@@ -631,9 +631,9 @@ export default function App() {
       </main>
 
       <footer id="contact" className="scroll-mt-20">
-        <div className="bg-[#031338] px-5 py-20 text-white sm:px-8 lg:px-14 lg:py-24">
-          <div className="reveal mx-auto flex max-w-[1520px] flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
-            <h2 className="max-w-[700px] text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
+        <div className="contact-banner bg-[#031338] px-8 py-20 text-white">
+          <div className="reveal mx-auto flex w-full max-w-[1520px] flex-col items-start gap-8 sm:flex-row sm:items-center">
+            <h2 className="contact-heading w-full max-w-[577px] shrink-0 text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
               <span>We manage the numbers so your leadership can</span>{" "}
               <em className="text-[#5cc8d6]">run the business.</em>
             </h2>
