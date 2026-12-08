@@ -170,11 +170,10 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
                   </button>
                   {openId === id && (
                     <ul>
-                      {service.included.slice(0, 4).map(([title, text]) => (
+                      {service.included.slice(0, 4).map(([title]) => (
                         <li key={title}>
-                          <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="block border-b border-[#e1e6f2] px-3 py-3">
-                            <span className="block font-medium">{title}</span>
-                            <span className="mt-0.5 block text-sm leading-snug text-[#5b6478]">{text}</span>
+                          <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="flex min-h-12 items-center border-b border-[#e1e6f2] px-3 py-2 text-[15px]">
+                            {title}
                           </a>
                         </li>
                       ))}
