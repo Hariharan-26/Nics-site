@@ -301,6 +301,14 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Below 1024px the tabs are one sideways row, so keep the highlighted tab in view.
+  useEffect(() => {
+    const tab = document.querySelector(".service-tab.is-active");
+    const row = tab?.closest("aside");
+    if (!tab || !row) return;
+    row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - 20;
+  }, [activeService]);
+
   const jumpToService = (id: string) => {
     setActiveService(id);
     document
@@ -527,9 +535,9 @@ export default function App() {
           className="scroll-mt-20 px-5 py-24 sm:px-8 sm:py-28 lg:px-14 lg:py-[120px]"
         >
           <div className="mx-auto max-w-[1520px]">
-            <div className="reveal grid gap-6 lg:grid-cols-[512px_minmax(0,896px)] lg:justify-between">
-              <p className="eyebrow lg:w-[512px] lg:justify-self-start">What we do</p>
-              <div className="lg:w-full lg:max-w-[896px] lg:justify-self-end">
+            <div className="reveal grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-14">
+              <p className="eyebrow">What we do</p>
+              <div>
                 <h2 className="text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
                   <span>Five services</span>,{" "}
                   <em className="text-[#067282]">one accountable team</em>
@@ -541,7 +549,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-16 flex flex-col gap-8 lg:mt-20 lg:grid lg:grid-cols-[minmax(280px,512px)_minmax(0,896px)] lg:items-start lg:justify-between lg:gap-14">
+            <div className="mt-16 flex flex-col gap-8 lg:mt-20 lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-14">
               <aside className="-mx-5 overflow-x-auto sm:-mx-8 lg:sticky lg:top-28 lg:mx-0 lg:overflow-visible">
                 <div className="service-tabs flex min-w-max border-t border-[#e1e6f2] lg:block lg:min-w-0">
                   {services.map((service) => {
@@ -631,8 +639,8 @@ export default function App() {
       </main>
 
       <footer id="contact" className="scroll-mt-20">
-        <div className="contact-banner bg-[#031338] px-8 py-20 text-white">
-          <div className="reveal mx-auto flex w-full max-w-[1520px] flex-col items-start gap-8 sm:flex-row sm:items-center">
+        <div className="contact-banner bg-[#031338] px-8 py-20 text-white lg:pr-14">
+          <div className="reveal mx-auto flex w-full max-w-[1520px] flex-col items-start gap-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <h2 className="contact-heading w-full max-w-[577px] shrink-0 text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
               <span>We manage the numbers so your leadership can</span>{" "}
               <em className="text-[#5cc8d6]">run the business.</em>

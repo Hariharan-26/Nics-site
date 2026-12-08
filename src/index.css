@@ -252,23 +252,23 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    padding: 20px 16px 20px 32px;
+    padding: 20px 24px;
     font-family: "IBM Plex Sans:Regular", Arial, sans-serif;
     font-size: 16px;
     font-variation-settings: "wdth" 100;
-  }
-
-  .service-tab::before {
-    display: none;
   }
 
   .service-tab:hover {
     background: rgb(185 203 246 / 20%);
   }
 
+  .service-tab::before {
+    display: none;
+  }
+
   .service-tab.is-active {
-    padding-left: 36px;
-    background: #ffffff;
+    padding-left: 24px;
+    background: #e3f2f4;
   }
 }
 
