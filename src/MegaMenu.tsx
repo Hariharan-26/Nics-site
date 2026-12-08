@@ -112,6 +112,8 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
   // null: main menu. -1: the three sections. 0 to 2: one section.
   const [level, setLevel] = useState<number | null>(null);
   const section = level !== null && level >= 0 ? sections[level] : null;
+  // The service whose items are showing.
+  const [openId, setOpenId] = useState("");
   const row = "flex min-h-14 w-full items-center justify-between gap-4 border-b border-[#e1e6f2] py-3 text-left text-lg";
 
   return (
@@ -169,31 +171,33 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
 
         {section && (
           <>
-            <img src={section.photo} alt="" className="mt-1 aspect-[5/2] w-full rounded-xl object-cover" />
-            <h2 className="mt-4 text-2xl">{section.name}</h2>
+            <h2 className="mt-2 text-2xl">{section.name}</h2>
             <p className="mt-1 text-[15px] text-[#4a5568]">{section.text}</p>
             {section.ids.map((id) => {
               const service = services.find((item) => item.id === id)!;
               return (
-                <div key={id} className="mt-7">
-                  <a
-                    href={`#service-${id}`}
-                    onClick={(event) => onSelect(event, id)}
-                    className={`flex min-h-12 items-center justify-between gap-3 rounded-lg bg-[#e3f2f4] px-3 ${label} !text-[#031338]`}
+                <div key={id} className="mt-4">
+                  <button
+                    type="button"
+                    aria-expanded={openId === id}
+                    onClick={() => setOpenId(openId === id ? "" : id)}
+                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg bg-[#e3f2f4] px-3 py-2 text-left ${label} !text-[#031338]`}
                   >
                     {service.name}
-                    <span aria-hidden="true">›</span>
-                  </a>
-                  <ul>
-                    {service.included.slice(0, 4).map(([title, text]) => (
-                      <li key={title}>
-                        <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="block border-b border-[#e1e6f2] px-3 py-3">
-                          <span className="block font-medium">{title}</span>
-                          <span className="mt-0.5 block text-sm leading-snug text-[#5b6478]">{text}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                    <span aria-hidden="true" className="text-xl font-normal">{openId === id ? "−" : "+"}</span>
+                  </button>
+                  {openId === id && (
+                    <ul>
+                      {service.included.slice(0, 4).map(([title, text]) => (
+                        <li key={title}>
+                          <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="block border-b border-[#e1e6f2] px-3 py-3">
+                            <span className="block font-medium">{title}</span>
+                            <span className="mt-0.5 block text-sm leading-snug text-[#5b6478]">{text}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               );
             })}
