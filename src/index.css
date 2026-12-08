@@ -232,8 +232,36 @@
 }
 
 @media (max-width: 1023px) {
+  .service-tabs {
+    scrollbar-width: none;
+  }
+
+  .service-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
   .service-tab {
+    width: 353px;
+    flex: 0 0 353px;
     padding-right: 16px;
+  }
+
+  .service-tab::before {
+    top: auto;
+    bottom: -1px;
+    left: 50%;
+    width: 80px;
+    height: 3px;
+    min-height: 0;
+    transform: translateX(-50%) scaleX(0.25);
+  }
+
+  .service-tab.is-active {
+    padding-left: 32px;
+  }
+
+  .service-tab.is-active::before {
+    transform: translateX(-50%) scaleX(1);
   }
 }
 

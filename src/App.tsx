@@ -472,7 +472,7 @@ export default function App() {
                 <span className="block">One accountable team for your</span>{" "}
                 <em className="block text-[#5cc8d6]">books, reports &amp; people</em>
               </h1>
-              <p className="mt-6 max-w-[572px] text-lg leading-[1.4] text-[#c3cde8] sm:text-[20px]">
+              <p className="mt-6 max-w-[572px] text-lg leading-[1.4] tracking-[-0.36px] text-[#c3cde8] sm:text-[20px]">
                 Since 2013, we have kept numbers accurate, reports timely and people systems
                 compliant.
               </p>
@@ -541,9 +541,9 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-16 grid items-start gap-8 lg:mt-20 lg:grid-cols-[minmax(280px,512px)_minmax(0,896px)] lg:justify-between lg:gap-14">
-              <aside className="lg:sticky lg:top-28">
-                <div className="border-t border-[#e1e6f2]">
+            <div className="mt-16 flex flex-col gap-8 lg:mt-20 lg:grid lg:grid-cols-[minmax(280px,512px)_minmax(0,896px)] lg:items-start lg:justify-between lg:gap-14">
+              <aside className="-mx-5 overflow-x-auto sm:-mx-8 lg:sticky lg:top-28 lg:mx-0 lg:overflow-visible">
+                <div className="service-tabs flex min-w-max border-t border-[#e1e6f2] lg:block lg:min-w-0">
                   {services.map((service) => {
                     const active = activeService === service.id;
                     return (
