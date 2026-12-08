@@ -107,40 +107,99 @@ export function MegaPanel({ services, onSelect }: Props) {
   );
 }
 
-// Phones and tablets: the three sections as expandable lists inside the mobile menu.
-export function MegaList({ services, onSelect }: Props) {
-  const [open, setOpen] = useState("");
+// Phones and tablets: a full-screen menu, one level at a time (menu, sections, one section).
+export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: () => void }) {
+  // null: main menu. -1: the three sections. 0 to 2: one section.
+  const [level, setLevel] = useState<number | null>(null);
+  const section = level !== null && level >= 0 ? sections[level] : null;
+  const row = "flex min-h-14 w-full items-center justify-between gap-4 border-b border-[#e1e6f2] py-3 text-left text-lg";
 
   return (
-    <ul className="space-y-1 pl-3">
-      {sections.map((section) => (
-        <li key={section.name}>
+    <nav
+      className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] bg-white text-[#031338] lg:hidden"
+      aria-label="Mobile navigation"
+    >
+      {/* The key starts each level at the top. */}
+      <div key={String(level)} className="h-full overflow-y-auto overscroll-contain px-5 pb-10 pt-2 sm:px-8">
+        {level !== null && (
           <button
             type="button"
-            aria-expanded={open === section.name}
-            onClick={() => setOpen(open === section.name ? "" : section.name)}
-            className="flex w-full items-center justify-between py-2 text-left"
+            autoFocus
+            onClick={() => setLevel(section ? -1 : null)}
+            className="flex min-h-12 items-center gap-2 text-[15px] font-medium text-[#067282]"
           >
-            {section.name}
-            <span aria-hidden="true" className="text-lg">{open === section.name ? "−" : "+"}</span>
+            <span aria-hidden="true">‹</span>
+            {section ? "Services" : "Back"}
           </button>
-          {open === section.name && (
-            <ul className="border-l border-white/15">
-              {section.ids.map((id) => {
-                const service = services.find((item) => item.id === id)!;
-                return (
-                  <li key={id}>
-                    <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="block px-4 py-2.5">
-                      <span className="block font-medium">{service.name}</span>
-                      <span className="mt-0.5 block text-sm text-[#c3cde8]">{service.summary}</span>
-                    </a>
-                  </li>
-                );
-              })}
+        )}
+
+        {level === null && (
+          <>
+            <button type="button" onClick={() => setLevel(-1)} className={row}>
+              Services
+              <span aria-hidden="true">›</span>
+            </button>
+            {["Why NICS", "DPDP", "About"].map((name) => (
+              <a key={name} href="#about" onClick={onClose} className={row}>
+                {name}
+              </a>
+            ))}
+            <a href="#contact" onClick={onClose} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-[#031338] font-medium text-white">
+              Get in touch
+            </a>
+          </>
+        )}
+
+        {level === -1 && (
+          <>
+            <p className={`mt-2 ${label}`}>Services for</p>
+            <ul className="mt-2">
+              {sections.map((item, index) => (
+                <li key={item.name}>
+                  <button type="button" onClick={() => setLevel(index)} className={row}>
+                    <img src={item.photo} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
+                    <span className="flex-1">{item.name}</span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </li>
+              ))}
             </ul>
-          )}
-        </li>
-      ))}
-    </ul>
+          </>
+        )}
+
+        {section && (
+          <>
+            <img src={section.photo} alt="" className="mt-1 aspect-[5/2] w-full rounded-xl object-cover" />
+            <h2 className="mt-4 text-2xl">{section.name}</h2>
+            <p className="mt-1 text-[15px] text-[#4a5568]">{section.text}</p>
+            {section.ids.map((id) => {
+              const service = services.find((item) => item.id === id)!;
+              return (
+                <div key={id} className="mt-7">
+                  <a
+                    href={`#service-${id}`}
+                    onClick={(event) => onSelect(event, id)}
+                    className={`flex min-h-12 items-center justify-between gap-3 rounded-lg bg-[#e3f2f4] px-3 ${label} !text-[#031338]`}
+                  >
+                    {service.name}
+                    <span aria-hidden="true">›</span>
+                  </a>
+                  <ul>
+                    {service.included.slice(0, 4).map(([title, text]) => (
+                      <li key={title}>
+                        <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="block border-b border-[#e1e6f2] px-3 py-3">
+                          <span className="block font-medium">{title}</span>
+                          <span className="mt-0.5 block text-sm leading-snug text-[#5b6478]">{text}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </>
+        )}
+      </div>
+    </nav>
   );
 }

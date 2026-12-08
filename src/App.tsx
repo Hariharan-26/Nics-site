@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import ContourBackground from "./ContourBackground.jsx";
 import Pillars from "./Pillars";
 import HeroProof from "./HeroProof";
-import { MegaList, MegaPanel } from "./MegaMenu";
+import { MegaPanel, MobileMenu } from "./MegaMenu";
 
 type Service = {
   id: string;
@@ -279,8 +279,17 @@ export default function App() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    // The menu fills the screen, so the page behind it must not scroll.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onWiden = () => desktop.matches && setMenuOpen(false);
+    document.documentElement.style.overflow = "hidden";
+    desktop.addEventListener("change", onWiden);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      desktop.removeEventListener("change", onWiden);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -381,42 +390,7 @@ export default function App() {
             <span className="text-xl">{menuOpen ? "×" : "≡"}</span>
           </button>
         </div>
-        {/* The menu lies over the page; tapping the dimmed area closes it. */}
-        {menuOpen && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-full h-screen bg-black/50 lg:hidden"
-            onClick={() => setMenuOpen(false)}
-          />
-        )}
-        {menuOpen && (
-          <nav
-            className="absolute inset-x-0 top-full z-10 max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-[#031338] px-5 py-5 shadow-2xl sm:px-8 lg:hidden"
-            aria-label="Mobile navigation"
-          >
-            <div className="flex flex-col gap-4">
-              <button
-                type="button"
-                aria-expanded={servicesOpen}
-                className="flex items-center justify-between text-left"
-                onClick={() => setServicesOpen((open) => !open)}
-              >
-                Services
-                <Chevron open={servicesOpen} />
-              </button>
-              {servicesOpen && <MegaList services={services} onSelect={openService} />}
-              <a href="#about" onClick={() => setMenuOpen(false)}>
-                Why NICS
-              </a>
-              <a href="#about" onClick={() => setMenuOpen(false)}>
-                DPDP
-              </a>
-              <a href="#about" onClick={() => setMenuOpen(false)}>
-                About
-              </a>
-            </div>
-          </nav>
-        )}
+        {menuOpen && <MobileMenu services={services} onSelect={openService} onClose={() => setMenuOpen(false)} />}
       </header>
 
       <main>
