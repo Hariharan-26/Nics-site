@@ -1,39 +1,18 @@
 import { useState } from "react";
+import type { Service } from "./services";
 
-// The Services menu: three sections (the pillars), each listing its services.
-// Item text comes from the services list in App.tsx.
-type Service = { id: string; name: string; summary: string; included: [string, string][] };
+// The Services menu: the five service groups, each listing what it includes.
 type Props = { services: Service[]; onSelect: (event: React.MouseEvent, id: string) => void };
 
-const sections = [
-  {
-    name: "Business Advisory",
-    text: "Accounting, tax and auditing services.",
-    photo: "/pillars/advisory.jpg",
-    ids: ["bookkeeping", "audit"],
-  },
-  {
-    name: "Human Resource",
-    text: "End-to-end management: compliance, recruitment and payroll.",
-    photo: "/pillars/hr.jpg",
-    ids: ["people"],
-  },
-  {
-    name: "Information Technology",
-    text: "MIS, finance and process automation.",
-    photo: "/pillars/it.jpg",
-    ids: ["reporting", "automation"],
-  },
-];
-
 const label = "text-xs font-medium uppercase tracking-[0.1em] text-muted";
+
+// What is shown for an item: the part before the colon, when there is one.
+const short = (item: string) => item.split(":")[0];
 
 // Desktop: a full-width panel under the header.
 export function MegaPanel({ services, onSelect }: Props) {
   const [active, setActive] = useState(0);
-  const section = sections[active];
-  const shown = section.ids.map((id) => services.find((service) => service.id === id)!);
-  const single = shown.length === 1;
+  const service = services[active];
 
   return (
     <div
@@ -42,10 +21,10 @@ export function MegaPanel({ services, onSelect }: Props) {
     >
       <div className="mx-auto grid max-w-[1520px] grid-cols-[240px_200px_minmax(0,1fr)] safe-x xl:grid-cols-[300px_260px_minmax(0,1fr)]">
         <div className="border-r border-line py-8 pr-6">
-          <p className={label}>Services for</p>
+          <p className={label}>Our services</p>
           <ul className="mt-4 space-y-1">
-            {sections.map((item, index) => (
-              <li key={item.name}>
+            {services.map((item, index) => (
+              <li key={item.id}>
                 <button
                   type="button"
                   aria-pressed={index === active}
@@ -63,55 +42,46 @@ export function MegaPanel({ services, onSelect }: Props) {
         </div>
         <div className="px-8 py-8">
           <p className={label}>Overview</p>
-          <img src={section.photo} alt="" className="mt-4 aspect-[2/1] w-full rounded-lg object-cover" />
+          <div className="mt-4 aspect-[2/1] w-full overflow-hidden rounded-lg">
+            <img src={service.image} alt="" className={`h-full w-full object-cover ${service.imageClass ?? ""}`} />
+          </div>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            <span className="font-medium text-ink">{section.name}</span>: {section.text}
+            <span className="font-medium text-ink">{service.name}</span>: {service.summary}.
           </p>
           <a
-            href={`#service-${section.ids[0]}`}
-            onClick={(event) => onSelect(event, section.ids[0])}
+            href={`#service-${service.id}`}
+            onClick={(event) => onSelect(event, service.id)}
             className="mt-3 inline-block border-b border-current pb-0.5 text-[15px] font-medium"
           >
             Learn more
           </a>
         </div>
-        <div className={`grid content-start gap-x-8 py-8 ${single ? "" : "grid-cols-2"}`}>
-          {shown.map((service) => (
-            <div key={service.id}>
-              <a
-                href={`#service-${service.id}`}
-                onClick={(event) => onSelect(event, service.id)}
-                className={`block px-3 hover:text-accent ${label}`}
-              >
-                {service.name}
-              </a>
-              <ul className={`mt-2 grid content-start gap-1 ${single ? "grid-cols-2 gap-x-8" : ""}`}>
-                {service.included.slice(0, 4).map(([title, text]) => (
-                  <li key={title}>
-                    <a
-                      href={`#service-${service.id}`}
-                      onClick={(event) => onSelect(event, service.id)}
-                      className="group block rounded-lg px-3 py-2.5 hover:bg-tint focus-visible:bg-tint"
-                    >
-                      <span className="block text-[15px] font-medium underline-offset-4 group-hover:text-accent group-hover:underline group-focus-visible:text-accent group-focus-visible:underline">{title}</span>
-                      <span className="mt-0.5 block text-sm leading-snug text-muted">{text}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="py-8">
+          <ul className="grid content-start gap-x-6 gap-y-0.5 xl:grid-cols-2">
+            {service.items.map((item) => (
+              <li key={item}>
+                <a
+                  href={`#service-${service.id}`}
+                  onClick={(event) => onSelect(event, service.id)}
+                  className="group block rounded-lg px-3 py-2 hover:bg-tint focus-visible:bg-tint"
+                >
+                  <span className="block text-[15px] underline-offset-4 group-hover:text-accent group-hover:underline group-focus-visible:text-accent group-focus-visible:underline">
+                    {short(item)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
   );
 }
 
-// Phones and tablets: a full-screen menu, one level at a time (menu, sections, one section).
+// Phones and tablets: a full-screen menu, one level at a time (main menu, then services).
 export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: () => void }) {
-  // null: main menu. -1: the three sections. 0 to 2: one section.
-  const [level, setLevel] = useState<number | null>(null);
-  const section = level !== null && level >= 0 ? sections[level] : null;
+  // false: main menu. true: the list of services.
+  const [showServices, setShowServices] = useState(false);
   // The service whose items are showing.
   const [openId, setOpenId] = useState("");
   const row = "flex min-h-14 w-full items-center justify-between gap-4 border-b border-line py-3 text-left text-lg";
@@ -122,84 +92,66 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
       aria-label="Mobile navigation"
     >
       {/* The key starts each level at the top. */}
-      <div key={String(level)} className="h-full overflow-y-auto overscroll-contain safe-x pb-10 pt-2">
-        {level !== null && (
-          <button
-            type="button"
-            autoFocus
-            onClick={() => setLevel(section ? -1 : null)}
-            className="flex min-h-12 items-center gap-2 text-[15px] font-medium text-accent"
-          >
-            <span aria-hidden="true">‹</span>
-            {section ? "Services" : "Back"}
-          </button>
-        )}
-
-        {level === null && (
+      <div key={String(showServices)} className="h-full overflow-y-auto overscroll-contain safe-x pb-10 pt-2">
+        {showServices ? (
           <>
-            <button type="button" onClick={() => setLevel(-1)} className={row}>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setShowServices(false)}
+              className="flex min-h-12 items-center gap-2 text-[15px] font-medium text-accent"
+            >
+              <span aria-hidden="true">‹</span>
+              Back
+            </button>
+            <p className={`mt-2 ${label}`}>Our services</p>
+            {services.map((service) => (
+              <div key={service.id} className="mt-3">
+                <button
+                  type="button"
+                  aria-expanded={openId === service.id}
+                  onClick={() => setOpenId(openId === service.id ? "" : service.id)}
+                  className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg bg-tint px-3 py-2 text-left text-[15px] font-medium`}
+                >
+                  {service.name}
+                  <span aria-hidden="true" className="text-xl font-normal">{openId === service.id ? "−" : "+"}</span>
+                </button>
+                {openId === service.id && (
+                  <ul>
+                    {service.items.map((item) => (
+                      <li key={item}>
+                        <a
+                          href={`#service-${service.id}`}
+                          onClick={(event) => onSelect(event, service.id)}
+                          className="flex min-h-12 items-center border-b border-line px-3 py-2 text-[15px]"
+                        >
+                          {short(item)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            <a href="#/about" onClick={onClose} className={row}>
+              About Us
+            </a>
+            <button type="button" onClick={() => setShowServices(true)} className={row}>
               Services
               <span aria-hidden="true">›</span>
             </button>
-            {["Why NICS", "DPDP", "About"].map((name) => (
-              <a key={name} href="#about" onClick={onClose} className={row}>
-                {name}
-              </a>
-            ))}
+            <a href="#/career" onClick={onClose} className={row}>
+              Career
+            </a>
+            <a href="#contact" onClick={onClose} className={row}>
+              Contact
+            </a>
             <a href="#contact" onClick={onClose} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-ink font-medium text-white">
               Get in touch
             </a>
-          </>
-        )}
-
-        {level === -1 && (
-          <>
-            <p className={`mt-2 ${label}`}>Services for</p>
-            <ul className="mt-2">
-              {sections.map((item, index) => (
-                <li key={item.name}>
-                  <button type="button" onClick={() => setLevel(index)} className={row}>
-                    <img src={item.photo} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
-                    <span className="flex-1">{item.name}</span>
-                    <span aria-hidden="true">›</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        {section && (
-          <>
-            <h2 className="mt-2 text-2xl">{section.name}</h2>
-            <p className="mt-1 text-[15px] text-muted">{section.text}</p>
-            {section.ids.map((id) => {
-              const service = services.find((item) => item.id === id)!;
-              return (
-                <div key={id} className="mt-4">
-                  <button
-                    type="button"
-                    aria-expanded={openId === id}
-                    onClick={() => setOpenId(openId === id ? "" : id)}
-                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg bg-tint px-3 py-2 text-left ${label} !text-ink`}
-                  >
-                    {service.name}
-                    <span aria-hidden="true" className="text-xl font-normal">{openId === id ? "−" : "+"}</span>
-                  </button>
-                  {openId === id && (
-                    <ul>
-                      {service.included.slice(0, 4).map(([title]) => (
-                        <li key={title}>
-                          <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="flex min-h-12 items-center border-b border-line px-3 py-2 text-[15px]">
-                            {title}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              );
-            })}
           </>
         )}
       </div>

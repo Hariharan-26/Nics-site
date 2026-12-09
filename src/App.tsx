@@ -1,139 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ContourBackground from "./ContourBackground.jsx";
-import Pillars from "./Pillars";
+import ServiceCarousel from "./ServiceCarousel";
+import KpoSection from "./KpoSection";
+import AboutPage from "./pages/AboutPage";
+import CareerPage from "./pages/CareerPage";
+import { services } from "./services";
 import HeroProof from "./HeroProof";
 import { MegaPanel, MobileMenu } from "./MegaMenu";
 import Button from "./components/Button";
 import Card from "./components/Card";
+import Figures from "./components/Figures";
 import SectionLabel from "./components/SectionLabel";
 import IconButton from "./components/IconButton";
-
-type Service = {
-  id: string;
-  name: string;
-  summary: string;
-  title: string;
-  description: string;
-  capabilities: [string, string][];
-  included: [string, string][];
-};
-
-const services: Service[] = [
-  {
-    id: "bookkeeping",
-    name: "Bookkeeping & Backend Accounting",
-    summary: "Books with pinpoint accuracy",
-    title: "The complete books backend, managed daily",
-    description:
-      "From day-to-day entries to month-end closure, a structured accounting team keeps your books accurate and real-time — location-wise and consolidated across every outlet.",
-    capabilities: [
-      ["Ledger management", "Location-wise & consolidated books"],
-      ["Financial statements", "Periodic location-wise & group MIS"],
-      ["Reconciliations", "Bank, vendor & inter-branch"],
-      ["Payroll backend", "Statutory-ready, reviewer-clean"],
-    ],
-    included: [
-      [
-        "Books of Accounts & Ledger Management",
-        "Location-wise and consolidated bookkeeping across all outlets.",
-      ],
-      ["Accounts Payable", "Vendor invoice processing, payment tracking and ageing."],
-      ["Accounts Receivable", "Tracking of receivables, collections and outstanding follow-ups."],
-      [
-        "Bank & Multi-Location Reconciliations",
-        "Bank, vendor and inter-branch reconciliations across every outlet.",
-      ],
-      [
-        "Payroll Accounting Support",
-        "Backend processing and accounting of payroll for your compliance partner’s review.",
-      ],
-      [
-        "Financial Statements & MIS",
-        "Periodic location-wise and consolidated financial statements and reports.",
-      ],
-    ],
-  },
-  {
-    id: "reporting",
-    name: "MIS Reporting Capabilities",
-    summary: "Decision-ready reporting, built into the process",
-    title: "Reporting that turns numbers into decisions",
-    description:
-      "Clear, dependable management information gives leadership a current view of performance, cash flow and operational movement across every location.",
-    capabilities: [
-      ["Monthly MIS", "Consistent and decision-ready"],
-      ["Cash-flow visibility", "Actuals, outlook and variance"],
-      ["Outlet reporting", "Location-wise performance"],
-      ["Leadership dashboards", "Focused on useful measures"],
-    ],
-    included: [
-      ["Management Reporting", "Structured monthly reporting packs for leadership teams."],
-      ["Budget vs Actuals", "Variance analysis with clear operational context."],
-      ["Cash-Flow Reports", "Practical visibility into inflows, outflows and runway."],
-      ["Outlet Performance", "Comparable reporting across branches and business units."],
-    ],
-  },
-  {
-    id: "people",
-    name: "Human Resources",
-    summary: "End-to-end management",
-    title: "People operations, handled end to end",
-    description:
-      "A dependable HR operations layer supports your team from onboarding through payroll coordination, documentation and ongoing compliance.",
-    capabilities: [
-      ["Employee lifecycle", "Onboarding to exit"],
-      ["Payroll coordination", "Accurate inputs and review"],
-      ["HR documentation", "Current and organised"],
-      ["Compliance support", "Practical, timely guidance"],
-    ],
-    included: [
-      ["Onboarding Support", "Offer documentation, employee records and induction workflows."],
-      ["Payroll Inputs", "Attendance, leave and monthly change coordination."],
-      ["Policy Administration", "Practical policies maintained for your organisation."],
-      ["Employee Records", "Structured, accessible and compliant documentation."],
-    ],
-  },
-  {
-    id: "automation",
-    name: "Automations",
-    summary: "Future ready, Tech-enabled",
-    title: "Smarter workflows with fewer manual handoffs",
-    description:
-      "We identify repetitive finance and people processes, then build practical automations that improve speed, consistency and visibility.",
-    capabilities: [
-      ["Workflow mapping", "Find the highest-value changes"],
-      ["Data connections", "Reduce repeated entry"],
-      ["Approvals", "Clear and auditable"],
-      ["Live visibility", "The right data, on time"],
-    ],
-    included: [
-      ["Process Review", "A practical review of current systems and manual work."],
-      ["Workflow Automation", "Connected approvals, reminders and routine actions."],
-      ["Reporting Automation", "Reliable recurring reports with fewer manual steps."],
-      ["System Integration", "Better movement of information between your core tools."],
-    ],
-  },
-  {
-    id: "audit",
-    name: "Auditing service",
-    summary: "Innovative audit with Tech assist",
-    title: "Audit readiness built into everyday work",
-    description:
-      "Technology-assisted review and disciplined records keep issues visible, evidence organised and your team ready for external scrutiny.",
-    capabilities: [
-      ["Internal review", "Continuous, not last-minute"],
-      ["Evidence readiness", "Reviewer-clean records"],
-      ["Control testing", "Focused and documented"],
-      ["Action tracking", "Issues through closure"],
-    ],
-    included: [
-      ["Internal Audit", "Risk-led reviews designed around your operating reality."],
-      ["Control Reviews", "Testing key finance and operational controls."],
-      ["Audit Preparation", "Schedules, evidence and reconciliations prepared in advance."],
-      ["Remediation Support", "Clear ownership and tracking for agreed actions."],
-    ],
-  },
-];
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -152,21 +30,44 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-function Logo({ dark = false }: { dark?: boolean }) {
+function Logo() {
   return (
     <a href="#top" aria-label="NICS home" className="block">
-      <img
-        src={dark ? "/assets/1414b.png" : "/assets/4439e.png"}
-        alt="NICS — NI Consultancy Service"
-        className={dark ? "h-auto w-[190px]" : "h-[36px] w-[172px] object-cover object-left"}
-      />
+      <img src="/assets/nics-logo.png" alt="NICS" className="h-10 w-auto" />
     </a>
   );
 }
 
+// Pages: "#/about" and "#/career"; anything else is the home page.
+type Route = "home" | "about" | "career";
+const routeFromHash = (): Route =>
+  location.hash.startsWith("#/about") ? "about" : location.hash.startsWith("#/career") ? "career" : "home";
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeService, setActiveService] = useState(services[0].id);
+  const [route, setRoute] = useState<Route>(routeFromHash);
+  const home = route === "home";
+  // Work to do once the home page is showing (for example scrolling to a service).
+  const afterHome = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    const onHash = () => setRoute(routeFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // A new page starts at the top, or at the section named in the link.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    requestAnimationFrame(() => {
+      if (afterHome.current) {
+        afterHome.current();
+        afterHome.current = null;
+      } else if (home && id && !id.startsWith("/")) document.getElementById(id)?.scrollIntoView();
+      else window.scrollTo(0, 0);
+    });
+  }, [route]);
 
   useEffect(() => {
     const revealObserver = new IntersectionObserver(
@@ -200,7 +101,7 @@ export default function App() {
       revealObserver.disconnect();
       serviceObserver.disconnect();
     };
-  }, []);
+  }, [route]);
 
   // Hide the header while scrolling down, bring it back on any scroll up.
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -226,9 +127,11 @@ export default function App() {
   useEffect(() => {
     const onScroll = () => {
       if (window.matchMedia("(min-width: 1024px)").matches) return;
-      const line = document.querySelector("#services aside")!.getBoundingClientRect().bottom + 120;
+      const aside = document.querySelector("#services aside");
+      if (!aside) return;
+      const line = aside.getBoundingClientRect().bottom + 120;
       const passed = services.filter(
-        (service) => document.getElementById(`service-m-${service.id}`)!.getBoundingClientRect().top <= line,
+        (service) => (document.getElementById(`service-m-${service.id}`)?.getBoundingClientRect().top ?? Infinity) <= line,
       );
       setActiveService((passed.at(-1) ?? services[0]).id);
     };
@@ -244,7 +147,7 @@ export default function App() {
     row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - 20;
   }, [activeService]);
 
-  const jumpToService = (id: string) => {
+  const scrollToService = (id: string) => {
     setActiveService(id);
     const panel = window.matchMedia("(min-width: 1024px)").matches ? "service-" : "service-m-";
     document
@@ -252,7 +155,12 @@ export default function App() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const openPillar = (id: string) => jumpToService(id);
+  // From another page, show the home page first and scroll once it is there.
+  const jumpToService = (id: string) => {
+    if (home) return scrollToService(id);
+    afterHome.current = () => scrollToService(id);
+    location.hash = "#services";
+  };
 
   // The desktop panels are hidden on smaller screens, so the link needs handling there.
   const openFooterService = (event: React.MouseEvent, id: string) => {
@@ -301,25 +209,20 @@ export default function App() {
     <div id="top" className="min-h-screen bg-white text-ink">
       <header
         onFocus={() => setHeaderHidden(false)}
-        className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled || servicesOpen ? "transition-[translate]" : "transition-[translate,background-color]"} ${atTop && !menuOpen && !servicesOpen ? "bg-transparent" : "bg-ink"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
+        className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled || servicesOpen ? "transition-[translate]" : "transition-[translate,background-color]"} ${route !== "career" && atTop && !menuOpen && !servicesOpen ? "bg-transparent" : "bg-ink"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
       >
         <div className="mx-auto flex max-w-[1520px] items-center justify-between safe-x py-[18px]">
           <div className="flex items-center gap-14">
-            <a
-              href="#top"
-              aria-label="NICS home"
-              className="relative block h-11 w-[180px] shrink-0 overflow-hidden"
-            >
-              <img
-                src="/assets/4439e.png"
-                alt="NICS — NI Consultancy Service"
-                className="absolute left-0 top-[-11px] h-[91px] w-[180px]"
-              />
+            <a href="#top" aria-label="NICS home" className="block shrink-0">
+              <img src="/assets/nics-logo-white.png" alt="NICS" className="h-11 w-auto" />
             </a>
             <nav
               className="hidden items-center gap-9 text-[15px] font-medium lg:flex"
               aria-label="Primary navigation"
             >
+              <a className="nav-link" href="#/about">
+                About Us
+              </a>
               <div
                 className="-my-[29px] py-[29px]"
                 onPointerEnter={(event) => event.pointerType === "mouse" && setServicesOpen(true)}
@@ -351,14 +254,11 @@ export default function App() {
                   <MegaPanel services={services} onSelect={openService} />
                 )}
               </div>
-              <a className="nav-link" href="#about">
-                Why NICS
+              <a className="nav-link" href="#/career">
+                Career
               </a>
-              <a className="nav-link" href="#about">
-                DPDP
-              </a>
-              <a className="nav-link" href="#about">
-                About
+              <a className="nav-link" href="#contact">
+                Contact
               </a>
             </nav>
           </div>
@@ -382,6 +282,10 @@ export default function App() {
       </header>
 
       <main>
+        {route === "about" && <AboutPage />}
+        {route === "career" && <CareerPage />}
+        {home && (
+        <>
         <section className="hero relative isolate -mt-20 overflow-hidden safe-x pb-32 pt-36 text-white sm:pt-[152px] lg:pb-[220px]">
           <ContourBackground />
           <div className="mx-auto w-full max-w-[1520px]">
@@ -406,7 +310,7 @@ export default function App() {
 
         <HeroProof />
 
-        <Pillars onSelect={openPillar} />
+        <ServiceCarousel onSelect={jumpToService} />
 
         <section id="about" className="scroll-mt-24 safe-x pb-0 pt-24">
           <div className="mx-auto max-w-[1520px]">
@@ -417,27 +321,17 @@ export default function App() {
                 <em className="text-accent">one point of accountability</em>
               </h2>
               <p className="mt-6 max-w-[610px] text-lg leading-[1.4] text-muted sm:text-lead sm:tracking-[-0.36px]">
-                Business advisory, human resource and tech-enabled accounting &amp; outsourcing,
-                with strong regulatory grounding and a practical, business-first approach.
+                Advisory, accounting, people and technology support, with strong regulatory
+                grounding and a practical, business-first approach.
               </p>
+              <a
+                href="#/about"
+                className="mt-6 inline-block border-b border-current pb-0.5 font-medium text-accent"
+              >
+                More about us
+              </a>
             </div>
-            <dl className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4">
-              {[
-                ["50+", "Professionals"],
-                ["4", "Cities across India"],
-                ["50+", "Active clients across sectors"],
-                ["2013", "Established"],
-              ].map(([value, label], index) => (
-                <div
-                  className="reveal border-b border-line py-7 text-center sm:py-8"
-                  style={{ transitionDelay: `${index * 80}ms` }}
-                  key={label}
-                >
-                  <dd className="text-4xl leading-none text-blue sm:text-[56px]">{value}</dd>
-                  <dt className="mt-2 text-sm text-muted">{label}</dt>
-                </div>
-              ))}
-            </dl>
+            <Figures className="mt-20" />
           </div>
         </section>
 
@@ -454,8 +348,8 @@ export default function App() {
                   <em className="text-accent">one accountable team</em>
                 </h2>
                 <p className="mt-[18px] max-w-[630px] text-lg leading-[1.4] text-muted sm:text-lead sm:leading-[30px]">
-                  Bookkeeping, reporting, people, automation and audit, managed together so nothing
-                  falls between vendors.
+                  Startup advisory, managed services, consulting, taxation and automation, handled
+                  by one team so nothing falls between vendors.
                 </p>
               </div>
             </div>
@@ -501,20 +395,11 @@ export default function App() {
                     <p className="mt-4 max-w-[690px] text-lead leading-[30.8px] tracking-[-0.36px] text-muted">
                       {service.description}
                     </p>
-                    <div className="mt-8 grid grid-cols-2 gap-x-6">
-                      {service.capabilities.map(([name, text]) => (
-                        <div className="border-t border-blue/25 py-4" key={name}>
-                          <p className="font-medium text-blue">{name}</p>
-                          <p className="mt-1 text-sm text-muted">{text}</p>
-                        </div>
-                      ))}
-                    </div>
                     <SectionLabel className="mt-8">What’s included</SectionLabel>
                     <div className="mt-4 grid grid-cols-2 gap-3">
-                      {service.included.map(([name, text]) => (
-                        <Card className="p-5" key={name}>
-                          <p className="font-medium">{name}</p>
-                          <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
+                      {service.items.map((item) => (
+                        <Card className="p-5" key={item}>
+                          <p className="font-medium">{item}</p>
                         </Card>
                       ))}
                     </div>
@@ -534,10 +419,9 @@ export default function App() {
                     <h3 className="text-2xl leading-tight">{service.title}</h3>
                     <p className="mt-4 leading-7 text-muted">{service.description}</p>
                     <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                      {service.included.map(([name, text]) => (
-                        <div className="rounded-lg border border-line bg-white p-4" key={name}>
-                          <p className="font-medium">{name}</p>
-                          <p className="mt-1 text-sm leading-5 text-muted">{text}</p>
+                      {service.items.map((item) => (
+                        <div className="rounded-lg border border-line bg-white p-4" key={item}>
+                          <p className="font-medium">{item}</p>
                         </div>
                       ))}
                     </div>
@@ -547,6 +431,10 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <KpoSection />
+        </>
+        )}
       </main>
 
       <footer id="contact" className="scroll-mt-20">
@@ -563,10 +451,10 @@ export default function App() {
           <div className="mx-auto max-w-[1520px]">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.7fr_0.8fr] lg:gap-12">
               <div>
-                <Logo dark />
+                <Logo />
                 <p className="mt-4 max-w-[285px] text-sm leading-[1.3] text-muted">
-                  Reliable accounting and consulting support, designed around the way your business
-                  operates.
+                  Advisory, accounting, people and technology support, designed around the way your
+                  business operates.
                 </p>
               </div>
               <div>
@@ -589,18 +477,18 @@ export default function App() {
                 <p className="footer-heading">Company</p>
                 <ul className="mt-3 space-y-2 text-sm">
                   <li>
-                    <a className="footer-link" href="#about">
-                      Why NICS
+                    <a className="footer-link" href="#/about">
+                      About Us
                     </a>
                   </li>
                   <li>
-                    <a className="footer-link" href="#about">
-                      DPDP
+                    <a className="footer-link" href="#/career">
+                      Career
                     </a>
                   </li>
                   <li>
-                    <a className="footer-link" href="#about">
-                      About
+                    <a className="footer-link" href="#kpo">
+                      Finance &amp; Accounting KPO
                     </a>
                   </li>
                 </ul>
@@ -610,10 +498,16 @@ export default function App() {
                 <a className="footer-link mt-3 inline-block text-sm" href="mailto:hello@nics.co.in">
                   Contact Us
                 </a>
+                <p className="mt-5 text-sm font-medium">Offices</p>
+                <ul className="mt-2 space-y-1 text-sm text-muted">
+                  {["Chennai", "Bengaluru", "Kochi", "Hubballi"].map((city) => (
+                    <li key={city}>{city}</li>
+                  ))}
+                </ul>
               </div>
             </div>
             <p className="mt-16 text-xs text-ink-deep">
-              © 2026 NI Consulting Services (P) Ltd. All rights reserved.
+              © 2026 NI Consulting Services Private Limited. All rights reserved.
             </p>
           </div>
         </div>

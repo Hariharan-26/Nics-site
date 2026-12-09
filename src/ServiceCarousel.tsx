@@ -1,31 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import IconButton from "./components/IconButton";
+import { services } from "./services";
 
-// Three pillars below the hero, as an endless carousel. The centre card is the active one.
-// Photos are from Unsplash (free licence), in public/pillars/.
-const pillars = [
-  {
-    name: "Human Resource",
-    text: "End-to-end management: compliance, recruitment and payroll.",
-    service: "people",
-    image: "/pillars/hr.jpg",
-  },
-  {
-    name: "Business Advisory",
-    text: "Accounting services, tax services and auditing services.",
-    service: "bookkeeping",
-    image: "/pillars/advisory.jpg",
-  },
-  {
-    name: "Information Technology",
-    text: "MIS automation, finance automation and process automation.",
-    service: "automation",
-    image: "/pillars/it.jpg",
-  },
-];
-
+// The five services below the hero, as an endless carousel. The centre card is the active one.
+// Photos are from Unsplash (free licence), in public/pillars/. Only three exist, so some are reused.
 const AUTO_MS = 5000;
-const START = 1; // Business Advisory
+const START = 0; // Startup Advisory
 
 const styles = `
 .pillar-stage { position: relative; height: 480px; overflow: hidden; touch-action: pan-y; user-select: none; }
@@ -122,8 +102,8 @@ function Control({
   );
 }
 
-export default function Pillars({ onSelect }: { onSelect: (service: string) => void }) {
-  // Counts up and down without limit; the card shown is position modulo three.
+export default function ServiceCarousel({ onSelect }: { onSelect: (service: string) => void }) {
+  // Counts up and down without limit; the card shown is position modulo the number of services.
   const [position, setPosition] = useState(START);
   const [paused, setPaused] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -185,20 +165,20 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
   }, [inView]);
 
   return (
-    <section aria-labelledby="pillars-title" className="safe-x pt-12">
+    <section aria-labelledby="carousel-title" className="safe-x pt-12">
       <style>{styles}</style>
       <div className="mx-auto max-w-[1520px]">
         <div className="reveal text-center">
           <h2
-            id="pillars-title"
+            id="carousel-title"
             className="text-h2-sm leading-[1.15] tracking-[-0.64px] sm:text-h2 sm:leading-[46px]"
           >
-            Built on <em className="text-accent">three pillars</em>
+            Built on <em className="text-accent">five services</em>
           </h2>
           <p className="mt-4 text-lg leading-[1.4] text-muted sm:text-lead sm:tracking-[-0.36px]">
-            Advisory, people and technology, delivered by one accountable team.{" "}
+            From the first business plan to everyday compliance and reporting,{" "}
             <br className="hidden sm:block" />
-            Together they keep your books accurate, your people compliant and your reports on time.
+            one accountable team covers each stage.
           </p>
         </div>
 
@@ -206,7 +186,7 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
           className="mx-auto mt-10 max-w-[1232px]"
           role="group"
           aria-roledescription="carousel"
-          aria-label="Our pillars"
+          aria-label="Our services"
         >
           <div
             ref={stage}
@@ -240,7 +220,7 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
             {/* One extra card on each side slides in as another leaves, so no space is ever empty. */}
             {[-2, -1, 0, 1, 2].map((offset) => {
               const slot = position + offset;
-              const pillar = pillars[((slot % 3) + 3) % 3];
+              const pillar = services[((slot % services.length) + services.length) % services.length];
               const active = offset === 0;
               const shown = Math.abs(offset) <= 1;
               return (
@@ -255,11 +235,11 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
                   <button
                     type="button"
                     aria-label={
-                      active ? `${pillar.name}: ${pillar.text} Learn more` : `Show ${pillar.name}`
+                      active ? `${pillar.name}: ${pillar.summary} Learn more` : `Show ${pillar.name}`
                     }
                     onClick={() => {
                       if (dragged.current) return void (dragged.current = false);
-                      if (active) return onSelect(pillar.service);
+                      if (active) return onSelect(pillar.id);
                       stage.current!.focus({ preventScroll: true });
                       move(offset);
                     }}
@@ -269,7 +249,7 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
                       src={pillar.image}
                       alt=""
                       draggable={false}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className={`absolute inset-0 h-full w-full object-cover ${pillar.imageClass ?? ""}`}
                     />
                     <span className="pillar-tag absolute left-4 top-4 rounded-lg border border-white/60 bg-ink/75 px-4 py-2 text-xs font-medium uppercase tracking-wide text-white">
                       {pillar.name}
@@ -278,7 +258,7 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
                       <span className="pillar-name mb-4 text-[26px] leading-[1.2]">
                         {pillar.name}
                       </span>
-                      <span className="block text-lg leading-[1.4]">{pillar.text}</span>
+                      <span className="block text-lg leading-[1.4]">{pillar.summary}</span>
                       <span className="pillar-more mt-auto h-11 items-center self-end rounded-full bg-accent px-5 text-sm font-medium uppercase tracking-wide text-white">
                         Learn more
                       </span>
@@ -294,8 +274,8 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
               label={paused ? "Start auto scroll" : "Pause auto scroll"}
               onClick={() => setPaused(!paused)}
             />
-            <Control icon="previous" label="Previous pillar" onClick={() => move(-1)} />
-            <Control icon="next" label="Next pillar" onClick={() => move(1)} />
+            <Control icon="previous" label="Previous service" onClick={() => move(-1)} />
+            <Control icon="next" label="Next service" onClick={() => move(1)} />
           </div>
         </div>
       </div>
