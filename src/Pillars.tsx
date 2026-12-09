@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import IconButton from "./components/IconButton";
 
 // Three pillars below the hero, as an endless carousel. The centre card is the active one.
 // Photos are from Unsplash (free licence), in public/pillars/.
@@ -105,12 +106,7 @@ function Control({
   onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-md bg-[#f1f3f8] text-[#031338] hover:bg-[#e3f2f4]"
-    >
+    <IconButton label={label} onClick={onClick}>
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
@@ -122,7 +118,7 @@ function Control({
       >
         <path d={icons[icon]} />
       </svg>
-    </button>
+    </IconButton>
   );
 }
 
@@ -195,11 +191,11 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
         <div className="reveal text-center">
           <h2
             id="pillars-title"
-            className="text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]"
+            className="text-h2-sm leading-[1.15] tracking-[-0.64px] sm:text-h2 sm:leading-[46px]"
           >
-            Built on <em className="text-[#067282]">three pillars</em>
+            Built on <em className="text-accent">three pillars</em>
           </h2>
-          <p className="mt-4 text-lg leading-[1.4] text-[#4a5568] sm:text-[20px] sm:tracking-[-0.36px]">
+          <p className="mt-4 text-lg leading-[1.4] text-muted sm:text-lead sm:tracking-[-0.36px]">
             Advisory, people and technology, delivered by one accountable team.{" "}
             <br className="hidden sm:block" />
             Together they keep your books accurate, your people compliant and your reports on time.
@@ -267,7 +263,7 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
                       stage.current!.focus({ preventScroll: true });
                       move(offset);
                     }}
-                    className="relative block h-full w-full cursor-pointer overflow-hidden rounded-xl text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#067282]"
+                    className="relative block h-full w-full cursor-pointer overflow-hidden rounded-card text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                   >
                     <img
                       src={pillar.image}
@@ -275,15 +271,15 @@ export default function Pillars({ onSelect }: { onSelect: (service: string) => v
                       draggable={false}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
-                    <span className="pillar-tag absolute left-4 top-4 rounded-lg border border-white/60 bg-[#031338]/75 px-4 py-2 text-xs font-medium uppercase tracking-wide text-white">
+                    <span className="pillar-tag absolute left-4 top-4 rounded-lg border border-white/60 bg-ink/75 px-4 py-2 text-xs font-medium uppercase tracking-wide text-white">
                       {pillar.name}
                     </span>
-                    <span className="pillar-panel text-[#031338]">
+                    <span className="pillar-panel text-ink">
                       <span className="pillar-name mb-4 text-[26px] leading-[1.2]">
                         {pillar.name}
                       </span>
                       <span className="block text-lg leading-[1.4]">{pillar.text}</span>
-                      <span className="pillar-more mt-auto h-11 items-center self-end rounded-full bg-[#067282] px-5 text-sm font-medium uppercase tracking-wide text-white">
+                      <span className="pillar-more mt-auto h-11 items-center self-end rounded-full bg-accent px-5 text-sm font-medium uppercase tracking-wide text-white">
                         Learn more
                       </span>
                     </span>

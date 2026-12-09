@@ -26,7 +26,7 @@ const sections = [
   },
 ];
 
-const label = "text-xs font-medium uppercase tracking-[0.1em] text-[#5b6478]";
+const label = "text-xs font-medium uppercase tracking-[0.1em] text-muted";
 
 // Desktop: a full-width panel under the header.
 export function MegaPanel({ services, onSelect }: Props) {
@@ -38,10 +38,10 @@ export function MegaPanel({ services, onSelect }: Props) {
   return (
     <div
       id="services-menu"
-      className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-b border-[#e1e6f2] bg-white font-normal text-[#031338] shadow-2xl"
+      className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-b border-line bg-white font-normal text-ink shadow-2xl"
     >
       <div className="mx-auto grid max-w-[1520px] grid-cols-[240px_200px_minmax(0,1fr)] safe-x xl:grid-cols-[300px_260px_minmax(0,1fr)]">
-        <div className="border-r border-[#e1e6f2] py-8 pr-6">
+        <div className="border-r border-line py-8 pr-6">
           <p className={label}>Services for</p>
           <ul className="mt-4 space-y-1">
             {sections.map((item, index) => (
@@ -52,7 +52,7 @@ export function MegaPanel({ services, onSelect }: Props) {
                   onPointerEnter={(event) => event.pointerType === "mouse" && setActive(index)}
                   onFocus={() => setActive(index)}
                   onClick={() => setActive(index)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-3 text-left text-lg ${index === active ? "bg-[#e3f2f4] font-medium text-[#031338]" : "text-[#4a5568]"}`}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-3 text-left text-lg ${index === active ? "bg-tint font-medium text-ink" : "text-muted"}`}
                 >
                   {item.name}
                   <span aria-hidden="true">›</span>
@@ -64,8 +64,8 @@ export function MegaPanel({ services, onSelect }: Props) {
         <div className="px-8 py-8">
           <p className={label}>Overview</p>
           <img src={section.photo} alt="" className="mt-4 aspect-[2/1] w-full rounded-lg object-cover" />
-          <p className="mt-4 text-[15px] leading-relaxed text-[#4a5568]">
-            <span className="font-medium text-[#031338]">{section.name}</span>: {section.text}
+          <p className="mt-4 text-[15px] leading-relaxed text-muted">
+            <span className="font-medium text-ink">{section.name}</span>: {section.text}
           </p>
           <a
             href={`#service-${section.ids[0]}`}
@@ -81,7 +81,7 @@ export function MegaPanel({ services, onSelect }: Props) {
               <a
                 href={`#service-${service.id}`}
                 onClick={(event) => onSelect(event, service.id)}
-                className={`block px-3 hover:text-[#067282] ${label}`}
+                className={`block px-3 hover:text-accent ${label}`}
               >
                 {service.name}
               </a>
@@ -91,10 +91,10 @@ export function MegaPanel({ services, onSelect }: Props) {
                     <a
                       href={`#service-${service.id}`}
                       onClick={(event) => onSelect(event, service.id)}
-                      className="group block rounded-lg px-3 py-2.5 hover:bg-[#e3f2f4] focus-visible:bg-[#e3f2f4]"
+                      className="group block rounded-lg px-3 py-2.5 hover:bg-tint focus-visible:bg-tint"
                     >
-                      <span className="block text-[15px] font-medium underline-offset-4 group-hover:text-[#067282] group-hover:underline group-focus-visible:text-[#067282] group-focus-visible:underline">{title}</span>
-                      <span className="mt-0.5 block text-sm leading-snug text-[#5b6478]">{text}</span>
+                      <span className="block text-[15px] font-medium underline-offset-4 group-hover:text-accent group-hover:underline group-focus-visible:text-accent group-focus-visible:underline">{title}</span>
+                      <span className="mt-0.5 block text-sm leading-snug text-muted">{text}</span>
                     </a>
                   </li>
                 ))}
@@ -114,11 +114,11 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
   const section = level !== null && level >= 0 ? sections[level] : null;
   // The service whose items are showing.
   const [openId, setOpenId] = useState("");
-  const row = "flex min-h-14 w-full items-center justify-between gap-4 border-b border-[#e1e6f2] py-3 text-left text-lg";
+  const row = "flex min-h-14 w-full items-center justify-between gap-4 border-b border-line py-3 text-left text-lg";
 
   return (
     <nav
-      className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] bg-white text-[#031338] lg:hidden"
+      className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] bg-white text-ink lg:hidden"
       aria-label="Mobile navigation"
     >
       {/* The key starts each level at the top. */}
@@ -128,7 +128,7 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
             type="button"
             autoFocus
             onClick={() => setLevel(section ? -1 : null)}
-            className="flex min-h-12 items-center gap-2 text-[15px] font-medium text-[#067282]"
+            className="flex min-h-12 items-center gap-2 text-[15px] font-medium text-accent"
           >
             <span aria-hidden="true">‹</span>
             {section ? "Services" : "Back"}
@@ -146,7 +146,7 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
                 {name}
               </a>
             ))}
-            <a href="#contact" onClick={onClose} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-[#031338] font-medium text-white">
+            <a href="#contact" onClick={onClose} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-ink font-medium text-white">
               Get in touch
             </a>
           </>
@@ -172,7 +172,7 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
         {section && (
           <>
             <h2 className="mt-2 text-2xl">{section.name}</h2>
-            <p className="mt-1 text-[15px] text-[#4a5568]">{section.text}</p>
+            <p className="mt-1 text-[15px] text-muted">{section.text}</p>
             {section.ids.map((id) => {
               const service = services.find((item) => item.id === id)!;
               return (
@@ -181,7 +181,7 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
                     type="button"
                     aria-expanded={openId === id}
                     onClick={() => setOpenId(openId === id ? "" : id)}
-                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg bg-[#e3f2f4] px-3 py-2 text-left ${label} !text-[#031338]`}
+                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg bg-tint px-3 py-2 text-left ${label} !text-ink`}
                   >
                     {service.name}
                     <span aria-hidden="true" className="text-xl font-normal">{openId === id ? "−" : "+"}</span>
@@ -190,7 +190,7 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
                     <ul>
                       {service.included.slice(0, 4).map(([title]) => (
                         <li key={title}>
-                          <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="flex min-h-12 items-center border-b border-[#e1e6f2] px-3 py-2 text-[15px]">
+                          <a href={`#service-${id}`} onClick={(event) => onSelect(event, id)} className="flex min-h-12 items-center border-b border-line px-3 py-2 text-[15px]">
                             {title}
                           </a>
                         </li>

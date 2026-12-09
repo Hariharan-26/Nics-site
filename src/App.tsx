@@ -3,6 +3,10 @@ import ContourBackground from "./ContourBackground.jsx";
 import Pillars from "./Pillars";
 import HeroProof from "./HeroProof";
 import { MegaPanel, MobileMenu } from "./MegaMenu";
+import Button from "./components/Button";
+import Card from "./components/Card";
+import SectionLabel from "./components/SectionLabel";
+import IconButton from "./components/IconButton";
 
 type Service = {
   id: string;
@@ -130,22 +134,6 @@ const services: Service[] = [
     ],
   },
 ];
-
-function Cta({
-  children,
-  dark = false,
-  href = "#contact",
-}: {
-  children: React.ReactNode;
-  dark?: boolean;
-  href?: string;
-}) {
-  return (
-    <a className={`cta ${dark ? "cta-dark" : "cta-light"}`} href={href}>
-      <span>{children}</span>
-    </a>
-  );
-}
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -310,10 +298,10 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-white text-[#031338]">
+    <div id="top" className="min-h-screen bg-white text-ink">
       <header
         onFocus={() => setHeaderHidden(false)}
-        className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled || servicesOpen ? "transition-[translate]" : "transition-[translate,background-color]"} ${atTop && !menuOpen && !servicesOpen ? "bg-transparent" : "bg-[#031338]"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
+        className={`sticky top-0 z-50 text-white shadow-[0_1px_0_rgba(255,255,255,0.15)] duration-300 motion-reduce:transition-none ${menuOpen || menuToggled || servicesOpen ? "transition-[translate]" : "transition-[translate,background-color]"} ${atTop && !menuOpen && !servicesOpen ? "bg-transparent" : "bg-ink"} ${headerHidden && !menuOpen ? "-translate-y-full" : ""}`}
       >
         <div className="mx-auto flex max-w-[1520px] items-center justify-between safe-x py-[18px]">
           <div className="flex items-center gap-14">
@@ -375,20 +363,20 @@ export default function App() {
             </nav>
           </div>
           <div className="hidden sm:ml-auto sm:mr-3 sm:block lg:mr-0">
-            <Cta>Get in touch</Cta>
+            <Button>Get in touch</Button>
           </div>
-          <button
-            type="button"
+          <IconButton
+            variant="onDark"
             aria-expanded={menuOpen}
-            aria-label="Toggle navigation"
+            label="Toggle navigation"
             onClick={() => {
               setMenuToggled(true);
               setMenuOpen((value) => !value);
             }}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 lg:hidden"
+            className="lg:hidden"
           >
             <span className="text-xl">{menuOpen ? "×" : "≡"}</span>
-          </button>
+          </IconButton>
         </div>
         {menuOpen && <MobileMenu services={services} onSelect={openService} onClose={() => setMenuOpen(false)} />}
       </header>
@@ -400,17 +388,17 @@ export default function App() {
             <div className="reveal max-w-[768px]">
               <h1 className="text-[42px] leading-[1.04] tracking-[-0.02em] sm:text-[52px] sm:leading-[54px]">
                 <span className="block">One accountable team for your</span>{" "}
-                <em className="block text-[#5cc8d6]">books, reports &amp; people</em>
+                <em className="block text-accent-light">books, reports &amp; people</em>
               </h1>
-              <p className="mt-6 max-w-[572px] text-lg leading-[1.4] tracking-[-0.36px] text-[#c3cde8] sm:text-[20px]">
+              <p className="mt-6 max-w-[572px] text-lg leading-[1.4] tracking-[-0.36px] text-muted-dark sm:text-lead">
                 Since 2013, we have kept numbers accurate, reports timely and people systems
                 compliant.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Cta>Get in touch</Cta>
-                <Cta dark href="#services">
+                <Button>Get in touch</Button>
+                <Button variant="dark" href="#services">
                   Explore our services
-                </Cta>
+                </Button>
               </div>
             </div>
           </div>
@@ -423,17 +411,17 @@ export default function App() {
         <section id="about" className="scroll-mt-24 safe-x pb-0 pt-24">
           <div className="mx-auto max-w-[1520px]">
             <div className="reveal">
-              <p className="eyebrow">About us</p>
-              <h2 className="mt-[18px] max-w-[742px] text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[52px]">
+              <SectionLabel>About us</SectionLabel>
+              <h2 className="mt-[18px] max-w-[742px] text-h2-sm leading-[1.15] tracking-[-0.64px] sm:text-h2 sm:leading-[52px]">
                 <span>A multi-disciplinary company with</span>{" "}
-                <em className="text-[#067282]">one point of accountability</em>
+                <em className="text-accent">one point of accountability</em>
               </h2>
-              <p className="mt-6 max-w-[610px] text-lg leading-[1.4] text-[#4a5568] sm:text-[20px] sm:tracking-[-0.36px]">
+              <p className="mt-6 max-w-[610px] text-lg leading-[1.4] text-muted sm:text-lead sm:tracking-[-0.36px]">
                 Business advisory, human resource and tech-enabled accounting &amp; outsourcing,
                 with strong regulatory grounding and a practical, business-first approach.
               </p>
             </div>
-            <dl className="mt-20 grid grid-cols-2 border-t border-[#e1e6f2] md:grid-cols-4">
+            <dl className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4">
               {[
                 ["50+", "Professionals"],
                 ["4", "Cities across India"],
@@ -441,12 +429,12 @@ export default function App() {
                 ["2013", "Established"],
               ].map(([value, label], index) => (
                 <div
-                  className="reveal border-b border-[#e1e6f2] py-7 text-center sm:py-8"
+                  className="reveal border-b border-line py-7 text-center sm:py-8"
                   style={{ transitionDelay: `${index * 80}ms` }}
                   key={label}
                 >
-                  <dd className="text-4xl leading-none text-[#052679] sm:text-[56px]">{value}</dd>
-                  <dt className="mt-2 text-sm text-[#4a5568]">{label}</dt>
+                  <dd className="text-4xl leading-none text-blue sm:text-[56px]">{value}</dd>
+                  <dt className="mt-2 text-sm text-muted">{label}</dt>
                 </div>
               ))}
             </dl>
@@ -459,13 +447,13 @@ export default function App() {
         >
           <div className="mx-auto max-w-[1520px]">
             <div className="reveal grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-14">
-              <p className="eyebrow">What we do</p>
+              <SectionLabel>What we do</SectionLabel>
               <div>
-                <h2 className="text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
+                <h2 className="text-h2-sm leading-[1.15] tracking-[-0.64px] sm:text-h2 sm:leading-[46px]">
                   <span>Five services</span>,{" "}
-                  <em className="text-[#067282]">one accountable team</em>
+                  <em className="text-accent">one accountable team</em>
                 </h2>
-                <p className="mt-[18px] max-w-[630px] text-lg leading-[1.4] text-[#4a5568] sm:text-[20px] sm:leading-[30px]">
+                <p className="mt-[18px] max-w-[630px] text-lg leading-[1.4] text-muted sm:text-lead sm:leading-[30px]">
                   Bookkeeping, reporting, people, automation and audit, managed together so nothing
                   falls between vendors.
                 </p>
@@ -476,7 +464,7 @@ export default function App() {
               <aside
                 className={`sticky z-10 -mx-5 overflow-x-auto bg-white transition-[top] duration-300 motion-reduce:transition-none sm:-mx-8 lg:top-28 lg:mx-0 lg:overflow-visible lg:bg-transparent ${headerHidden ? "top-0" : "top-20"}`}
               >
-                <div className="service-tabs flex min-w-max border-t border-[#e1e6f2] lg:block lg:min-w-0">
+                <div className="service-tabs flex min-w-max border-t border-line lg:block lg:min-w-0">
                   {services.map((service) => {
                     const active = activeService === service.id;
                     return (
@@ -490,7 +478,7 @@ export default function App() {
                         <span className="whitespace-nowrap font-normal leading-[22.4px] lg:font-medium lg:leading-[1.4]">
                           {service.name}
                         </span>
-                        <span className="mt-1.5 hidden text-sm font-normal text-[#4a5568] lg:block">
+                        <span className="mt-1.5 hidden text-sm font-normal text-muted lg:block">
                           {service.summary}
                         </span>
                       </button>
@@ -510,24 +498,24 @@ export default function App() {
                     <h3 className="max-w-[620px] text-[30px] leading-9 tracking-[-0.5px]">
                       {service.title}
                     </h3>
-                    <p className="mt-4 max-w-[690px] text-[20px] leading-[30.8px] tracking-[-0.36px] text-[#4a5568]">
+                    <p className="mt-4 max-w-[690px] text-lead leading-[30.8px] tracking-[-0.36px] text-muted">
                       {service.description}
                     </p>
                     <div className="mt-8 grid grid-cols-2 gap-x-6">
                       {service.capabilities.map(([name, text]) => (
-                        <div className="border-t border-[#052679]/25 py-4" key={name}>
-                          <p className="font-medium text-[#052679]">{name}</p>
-                          <p className="mt-1 text-sm text-[#4a5568]">{text}</p>
+                        <div className="border-t border-blue/25 py-4" key={name}>
+                          <p className="font-medium text-blue">{name}</p>
+                          <p className="mt-1 text-sm text-muted">{text}</p>
                         </div>
                       ))}
                     </div>
-                    <p className="eyebrow mt-8">What’s included</p>
+                    <SectionLabel className="mt-8">What’s included</SectionLabel>
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       {service.included.map(([name, text]) => (
-                        <div className="rounded-xl border border-[#e1e6f2] bg-white p-5" key={name}>
+                        <Card className="p-5" key={name}>
                           <p className="font-medium">{name}</p>
-                          <p className="mt-2 text-sm leading-6 text-[#4a5568]">{text}</p>
-                        </div>
+                          <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
+                        </Card>
                       ))}
                     </div>
                   </article>
@@ -536,22 +524,24 @@ export default function App() {
 
               <div className="space-y-6 lg:hidden">
                 {services.map((service) => (
-                  <article
+                  <Card
                     id={`service-m-${service.id}`}
-                    className="scroll-mt-36 rounded-xl bg-[#f6f8fc] p-6"
+                    as="article"
+                    variant="paper"
+                    className="scroll-mt-36 p-6"
                     key={service.id}
                   >
                     <h3 className="text-2xl leading-tight">{service.title}</h3>
-                    <p className="mt-4 leading-7 text-[#4a5568]">{service.description}</p>
+                    <p className="mt-4 leading-7 text-muted">{service.description}</p>
                     <div className="mt-6 grid gap-3 sm:grid-cols-2">
                       {service.included.map(([name, text]) => (
-                        <div className="rounded-lg border border-[#e1e6f2] bg-white p-4" key={name}>
+                        <div className="rounded-lg border border-line bg-white p-4" key={name}>
                           <p className="font-medium">{name}</p>
-                          <p className="mt-1 text-sm leading-5 text-[#4a5568]">{text}</p>
+                          <p className="mt-1 text-sm leading-5 text-muted">{text}</p>
                         </div>
                       ))}
                     </div>
-                  </article>
+                  </Card>
                 ))}
               </div>
             </div>
@@ -560,13 +550,13 @@ export default function App() {
       </main>
 
       <footer id="contact" className="scroll-mt-20">
-        <div className="contact-banner bg-[#031338] px-8 py-20 text-white lg:pr-14">
+        <div className="contact-banner bg-ink px-8 py-20 text-white lg:pr-14">
           <div className="reveal mx-auto flex w-full max-w-[1520px] flex-col items-start gap-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <h2 className="contact-heading w-full max-w-[577px] shrink-0 text-[34px] leading-[1.15] tracking-[-0.64px] sm:text-[40px] sm:leading-[46px]">
+            <h2 className="contact-heading w-full max-w-[577px] shrink-0 text-h2-sm leading-[1.15] tracking-[-0.64px] sm:text-h2 sm:leading-[46px]">
               <span>We manage the numbers so your leadership can</span>{" "}
-              <em className="text-[#5cc8d6]">run the business.</em>
+              <em className="text-accent-light">run the business.</em>
             </h2>
-            <Cta>Get in touch</Cta>
+            <Button>Get in touch</Button>
           </div>
         </div>
         <div className="safe-x pb-12 pt-16">
@@ -574,7 +564,7 @@ export default function App() {
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.7fr_0.8fr] lg:gap-12">
               <div>
                 <Logo dark />
-                <p className="mt-4 max-w-[285px] text-sm leading-[1.3] text-[#4a5568]">
+                <p className="mt-4 max-w-[285px] text-sm leading-[1.3] text-muted">
                   Reliable accounting and consulting support, designed around the way your business
                   operates.
                 </p>
@@ -622,7 +612,7 @@ export default function App() {
                 </a>
               </div>
             </div>
-            <p className="mt-16 text-xs text-[#020d2b]">
+            <p className="mt-16 text-xs text-ink-deep">
               © 2026 NI Consulting Services (P) Ltd. All rights reserved.
             </p>
           </div>

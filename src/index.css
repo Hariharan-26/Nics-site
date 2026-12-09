@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@theme {
+  --radius-card: 12px;
+  --text-lead: 20px;
+  --text-h2: 40px;
+  --text-h2-sm: 34px;
+
+  --color-blue: #052679;
+  --color-accent: #067282;
+  --color-accent-light: #5cc8d6;
+  --color-tint: #e3f2f4;
+  --color-ink: #031338;
+  --color-ink-deep: #020d2b;
+  --color-paper: #f6f8fc;
+  --color-line: #e1e6f2;
+  --color-muted: #4a5568;
+  --color-muted-dark: #c3cde8;
+}
+
 @font-face {
   font-family: "Hedvig Letters Sans:Regular";
   src: url("https://static.figma.com/font/HedvigLettersSans-Regular_1") format("woff2");
@@ -73,7 +91,7 @@
     font-weight: 500;
     line-height: 28px;
     letter-spacing: -0.5px;
-    color: #067282;
+    color: var(--color-accent);
   }
 
   .nav-link {
@@ -88,7 +106,7 @@
     left: 0;
     height: 1px;
     content: "";
-    background: #5cc8d6;
+    background: var(--color-accent-light);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 250ms ease;
@@ -129,7 +147,7 @@
 
   .cta-light {
     background: #ffffff;
-    color: #031338;
+    color: var(--color-ink);
   }
 
   .cta-light:hover {
@@ -160,10 +178,10 @@
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
-    border-bottom: 1px solid #e1e6f2;
+    border-bottom: 1px solid var(--color-line);
     padding: 20px 24px 20px 32px;
     text-align: left;
-    color: #4a5568;
+    color: var(--color-muted);
     transition:
       color 250ms ease,
       background-color 250ms ease,
@@ -178,7 +196,7 @@
     height: calc(100% - 40px);
     min-height: 52px;
     content: "";
-    background: #067282;
+    background: var(--color-accent);
     opacity: 0;
     transform: translateY(-50%) scaleY(0.25);
     transition:
@@ -188,7 +206,7 @@
 
   .service-tab:hover,
   .service-tab.is-active {
-    color: #031338;
+    color: var(--color-ink);
     background: #f9fbfd;
   }
 
@@ -203,8 +221,8 @@
 
   .service-panel {
     margin-bottom: 48px;
-    border-radius: 12px;
-    background: #f6f8fc;
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
     padding: 40px;
   }
 
@@ -212,7 +230,7 @@
     font-size: 16px;
     font-weight: 500;
     line-height: 28px;
-    color: #067282;
+    color: var(--color-accent);
   }
 
   .footer-link {
@@ -221,7 +239,7 @@
   }
 
   .footer-link:hover {
-    color: #067282;
+    color: var(--color-accent);
   }
 }
 
@@ -268,7 +286,7 @@
 
   .service-tab.is-active {
     padding-left: 24px;
-    background: #e3f2f4;
+    background: var(--color-tint);
   }
 }
 
@@ -299,7 +317,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  color: #5cc8d6;
+  color: var(--color-accent-light);
   opacity: 0.4;
 }
 
@@ -312,9 +330,9 @@
 /* Full-width hero image, darkened on the left and bottom so the text stays readable. */
 .hero {
   background:
-    linear-gradient(90deg, #031338 25%, rgb(3 19 56 / 55%) 65%, rgb(3 19 56 / 20%)),
+    linear-gradient(90deg, var(--color-ink) 25%, rgb(3 19 56 / 55%) 65%, rgb(3 19 56 / 20%)),
     linear-gradient(0deg, rgb(3 19 56 / 92%), transparent 45%),
-    #031338 url("/assets/1ceca.png") center / cover;
+    var(--color-ink) url("/assets/1ceca.png") center / cover;
   background-blend-mode: normal;
 }
 .hero .contours { opacity: 0.18; }
