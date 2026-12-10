@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Service } from "./services";
 
-// The Services menu: the five service groups, each listing what it includes.
+// The Services menu: the six service groups, each listing what it includes.
 type Props = { services: Service[]; onSelect: (event: React.MouseEvent, id: string) => void };
 
 const label = "text-xs font-medium uppercase tracking-[0.1em] text-muted";
@@ -19,7 +19,7 @@ export function MegaPanel({ services, onSelect }: Props) {
       id="services-menu"
       className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-b border-line bg-white font-normal text-ink shadow-2xl"
     >
-      <div className="mx-auto grid max-w-[1520px] grid-cols-[240px_200px_minmax(0,1fr)] safe-x xl:grid-cols-[300px_260px_minmax(0,1fr)]">
+      <div className="mx-auto grid max-w-[1632px] grid-cols-[240px_200px_minmax(0,1fr)] safe-x xl:grid-cols-[300px_260px_minmax(0,1fr)]">
         <div className="border-r border-line py-8 pr-6">
           <p className={label}>Our services</p>
           <ul className="mt-4 space-y-1">
@@ -49,7 +49,7 @@ export function MegaPanel({ services, onSelect }: Props) {
             <span className="font-medium text-ink">{service.name}</span>: {service.summary}.
           </p>
           <a
-            href={`#service-${service.id}`}
+            href={`#/service/${service.id}`}
             onClick={(event) => onSelect(event, service.id)}
             className="mt-3 inline-block border-b border-current pb-0.5 text-[15px] font-medium"
           >
@@ -61,7 +61,7 @@ export function MegaPanel({ services, onSelect }: Props) {
             {service.items.map((item) => (
               <li key={item}>
                 <a
-                  href={`#service-${service.id}`}
+                  href={`#/service/${service.id}`}
                   onClick={(event) => onSelect(event, service.id)}
                   className="group block rounded-lg px-3 py-2 hover:bg-tint focus-visible:bg-tint"
                 >
@@ -121,7 +121,7 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
                     {service.items.map((item) => (
                       <li key={item}>
                         <a
-                          href={`#service-${service.id}`}
+                          href={`#/service/${service.id}`}
                           onClick={(event) => onSelect(event, service.id)}
                           className="flex min-h-12 items-center border-b border-line px-3 py-2 text-[15px]"
                         >
@@ -146,10 +146,10 @@ export function MobileMenu({ services, onSelect, onClose }: Props & { onClose: (
             <a href="#/career" onClick={onClose} className={row}>
               Career
             </a>
-            <a href="#contact" onClick={onClose} className={row}>
+            <a href="#/contact" onClick={onClose} className={row}>
               Contact
             </a>
-            <a href="#contact" onClick={onClose} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-ink font-medium text-white">
+            <a href="#/contact" onClick={onClose} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-ink font-medium text-white">
               Get in touch
             </a>
           </>

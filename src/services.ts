@@ -1,5 +1,10 @@
-// The five service groups. Item names come from the client's content document ("NICS - website.docx").
+// The six service groups. Item names come from the client's content document ("NICS - website.docx").
 // The titles, summaries and descriptions are SAMPLE text until the client supplies the write-ups.
+import type { KpoService } from "./kpo";
+import { kpoServices } from "./kpo";
+import { startupDetails, startupHighlights } from "./startup-details";
+import type { Highlight } from "./components/HighlightTabs";
+
 export type Service = {
   id: string;
   name: string;
@@ -10,12 +15,18 @@ export type Service = {
   /** Photo for the carousel and the menu. Only three photos exist, so some are reused with a different crop. */
   image: string;
   imageClass?: string;
+  /** Detailed write-ups shown on the service page. Without them the page lists the item names. */
+  details?: KpoService[];
+  /** Tabs with a photo, text and points, shown near the top of the service page. */
+  highlights?: Highlight[];
 };
 
 export const services: Service[] = [
   {
     id: "startup",
     image: "/pillars/hr.jpg",
+    details: startupDetails,
+    highlights: startupHighlights,
     name: "Startup Advisory",
     summary: "Ready for investors, ready to grow",
     title: "Get ready to raise, build and grow",
@@ -112,6 +123,27 @@ export const services: Service[] = [
       "Financial reporting",
       "Accounting software implementation",
       "Process automation",
+    ],
+  },
+  {
+    id: "gcc",
+    image: "/pillars/advisory.jpg",
+    imageClass: "scale-125 origin-bottom-left",
+    details: kpoServices,
+    name: "Global Capability Centre",
+    summary: "Finance and accounting KPO for Australia and New Zealand",
+    title: "A finance and accounting team for your business abroad",
+    description:
+      "Our Global Capability Centre runs finance and accounting work for businesses in Australia and New Zealand, from daily bookkeeping to forecasting, so they get a skilled team without building one in-house.",
+    items: [
+      "Bookkeeping",
+      "Inventory management",
+      "Accounts payable",
+      "Accounts receivable",
+      "Management reporting",
+      "Audit support",
+      "Business plan",
+      "Financial forecasting and budgeting",
     ],
   },
 ];

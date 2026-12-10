@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import IconButton from "./components/IconButton";
 import { services } from "./services";
 
-// The five services below the hero, as an endless carousel. The centre card is the active one.
+// The six services below the hero, as an endless carousel. The centre card is the active one.
 // Photos are from Unsplash (free licence), in public/pillars/. Only three exist, so some are reused.
 const AUTO_MS = 5000;
 const START = 0; // Startup Advisory
@@ -173,7 +173,7 @@ export default function ServiceCarousel({ onSelect }: { onSelect: (service: stri
             id="carousel-title"
             className="text-h2-sm leading-[1.15] tracking-[-0.64px] sm:text-h2 sm:leading-[46px]"
           >
-            Built on <em className="text-accent">five services</em>
+            Built on <em className="text-accent">six services</em>
           </h2>
           <p className="mt-4 text-lg leading-[1.4] text-muted sm:text-lead sm:tracking-[-0.36px]">
             From the first business plan to everyday compliance and reporting,{" "}
